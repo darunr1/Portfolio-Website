@@ -35,7 +35,7 @@ export function FoundationSection() {
             <dd>{education.university.activities.join(" · ")}</dd>
           </div>
           <div>
-            <dt>Relevant foundation</dt>
+            <dt>Relevant coursework</dt>
             <dd>{education.university.foundation.join(" · ")}</dd>
           </div>
         </dl>

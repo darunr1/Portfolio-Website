@@ -1,3 +1,5 @@
+import { projectTitle } from "@/data/portfolio";
+
 import styles from "./project-flow.module.css";
 
 export type ProjectFlowStep = {
@@ -107,7 +109,7 @@ export function AutoHilFlow({ className }: { className?: string }) {
   return (
     <ProjectFlow
       className={className}
-      title="AutoHIL Validation Bench"
+      title={projectTitle("autohil")}
       caption="Commands move from the Python runner to the STM32 target; structured results return as reviewable pass/fail evidence."
       steps={autohilSteps}
     />
@@ -118,7 +120,7 @@ export function FpgaFlow({ className }: { className?: string }) {
   return (
     <ProjectFlow
       className={className}
-      title="FPGA Peripheral Verification Lab"
+      title={projectTitle("synapse")}
       caption="Register-level stimulus exercises the complete UART datapath, with cocotb regressions and waveforms capturing behavior."
       steps={fpgaSteps}
     />
@@ -129,7 +131,7 @@ export function TelemetryFlow({ className }: { className?: string }) {
   return (
     <ProjectFlow
       className={className}
-      title="Embedded Telemetry Logger"
+      title={projectTitle("pulse")}
       caption="Firmware state crosses the serial boundary as JSON packets, then becomes durable logs, statistics, and a human-readable report."
       steps={telemetrySteps}
     />

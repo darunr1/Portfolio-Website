@@ -44,7 +44,7 @@ export const profile = {
 export const navigation = [
   { number: "00", id: "index", label: "Index" },
   { number: "01", id: "experience", label: "Experience" },
-  { number: "02", id: "systems", label: "Selected systems" },
+  { number: "02", id: "systems", label: "Selected projects" },
   { number: "03", id: "capabilities", label: "Capability map" },
   { number: "04", id: "foundation", label: "Foundation" },
   { number: "05", id: "contact", label: "Contact" },
@@ -71,6 +71,7 @@ export const interfaceCopy = {
 export const featuredProjects = [
   {
     slug: "ithaca", title: "Ithaca", category: "Software",
+    field: "EdTech",
     subtitle: "Engineering knowledge, carried forward",
     summary: "A club workspace for projects, contributions, and team knowledge. Athena answers questions from uploaded documents using Gemini and MongoDB Atlas Vector Search.",
     technologies: ["JavaScript", "Express", "MongoDB Atlas", "Gemini", "Supabase"],
@@ -79,6 +80,7 @@ export const featuredProjects = [
   },
   {
     slug: "sequence-studio", title: "Sequence Studio", category: "Software",
+    field: "AI & Media",
     subtitle: "From brand brief to short-form video",
     summary: "An agentic media platform that turns brand context into scripts, scenes, and rendered MP4s. Durable background jobs coordinate generation, human review, and scheduling.",
     technologies: ["Next.js", "TypeScript", "PostgreSQL", "Prisma", "FFmpeg"],
@@ -87,6 +89,7 @@ export const featuredProjects = [
   },
   {
     slug: "marketiq", title: "MarketIQ", category: "Software",
+    field: "Fintech",
     subtitle: "Equity research with explainable scores",
     summary: "A full-stack research platform with factor-based stock rankings, walk-forward backtests, watchlists, and a simulated portfolio. Shows the evidence behind each score; never places real trades.",
     technologies: ["Next.js", "FastAPI", "Python", "PostgreSQL", "Redis"],
@@ -95,6 +98,7 @@ export const featuredProjects = [
   },
   {
     slug: "autohil", title: "AutoHIL", category: "Hardware",
+    field: "Embedded Validation",
     subtitle: "Repeatable embedded validation",
     summary: "An STM32-targeted validation bench with portable C firmware and a Python test runner. Exercises serial commands, fault injection, recovery, and latency with CSV and JSON reports.",
     technologies: ["C", "STM32", "UART", "Python", "pytest"],
@@ -103,6 +107,7 @@ export const featuredProjects = [
   },
   {
     slug: "pulse", title: "Pulse", category: "Hardware",
+    field: "Embedded Telemetry",
     subtitle: "Make embedded systems observable",
     summary: "A modular C and Python telemetry pipeline for structured sensor packets, fault detection, serial commands, and CSV/JSONL logging. Includes simulation, analysis, and report generation.",
     technologies: ["C99", "UART", "Python", "pandas", "Matplotlib"],
@@ -111,6 +116,7 @@ export const featuredProjects = [
   },
   {
     slug: "synapse", title: "Synapse", category: "Hardware",
+    field: "Digital Design",
     subtitle: "Digital design, verified cycle by cycle",
     summary: "A memory-mapped UART peripheral with transmit, receive, and FIFO modules in SystemVerilog. Python testbenches exercise register transactions, framing, buffering, and error handling.",
     technologies: ["SystemVerilog", "cocotb", "Python", "Icarus Verilog"],
@@ -124,12 +130,24 @@ export const experiences = [
     organization: "Dallas Formula Racing",
     role: "Firmware Engineer",
     dates: "Aug 2026 – Present",
-    engagement: "Student engineering team",
+    engagement: "Part time",
     workMode: "On-site",
     location: "Richardson, Texas",
     highlights: [
       "Contributing to electric-vehicle firmware development, with responsibilities spanning data acquisition and wireless communication.",
-      "Working with the electrical team on firmware/hardware integration and validation for vehicle electronics.",
+      "Collaborating within a student engineering team on firmware/hardware integration and validation for electric-vehicle electronics.",
+    ],
+  },
+  {
+    organization: "Sequence AI",
+    role: "Software Engineer",
+    dates: "May 2026 – Present",
+    engagement: "Part-time",
+    workMode: "Hybrid",
+    location: "Richardson, Texas",
+    highlights: [
+      "Developing an AI-powered SaaS platform for short-form video production, connecting LLM-driven content workflows, text-to-speech integrations, and FFmpeg rendering.",
+      "Building the Next.js and TypeScript backend with PostgreSQL and Prisma, including asynchronous job processing, automated tests, and CI/CD pipelines.",
     ],
   },
   {
@@ -158,6 +176,9 @@ export const experiences = [
   },
 ] as const satisfies readonly Experience[];
 
+export const projectTitle = (slug: (typeof featuredProjects)[number]["slug"]) =>
+  featuredProjects.find((project) => project.slug === slug)!.title;
+
 export const capabilityRows = [
   {
     domain: "Embedded & physical systems",
@@ -169,7 +190,7 @@ export const capabilityRows = [
       "Computer-Aided Design (CAD)",
       "Systems Design",
     ],
-    evidence: ["Dallas Formula Racing", "AutoHIL", "Embedded Telemetry Logger"],
+    evidence: ["Dallas Formula Racing", projectTitle("autohil"), projectTitle("pulse")],
   },
   {
     domain: "Software & computation",
@@ -183,8 +204,10 @@ export const capabilityRows = [
       "UI/UX Design",
     ],
     evidence: [
-      "Stock Recommendation Engine",
-      "FPGA Verification Lab",
+      projectTitle("ithaca"),
+      projectTitle("sequence-studio"),
+      projectTitle("marketiq"),
+      projectTitle("synapse"),
       "Comet",
       "BPA",
     ],
@@ -192,7 +215,7 @@ export const capabilityRows = [
   {
     domain: "Mathematical foundation",
     skills: ["Multivariable Calculus"],
-    evidence: ["UTD coursework", "numerical/PDE projects"],
+    evidence: ["University coursework"],
   },
 ] as const satisfies readonly CapabilityRow[];
 
@@ -218,11 +241,12 @@ export const education = {
     standing: "Sophomore",
     activities: ["Dallas Formula Racing", "Comet Robotics", "IEEE", "ACM"],
     foundation: [
-      "Physics I & II",
-      "Discrete Mathematics",
-      "Calculus I–III",
-      "Linear Algebra",
-      "Differential Equations",
+      "Signals & Systems",
+      "Electrical Network Analysis",
+      "Digital Systems",
+      "Data Structures & Algorithms",
+      "Discrete Mathematics I",
+      "Calculus III",
     ],
   },
 } as const satisfies Education;

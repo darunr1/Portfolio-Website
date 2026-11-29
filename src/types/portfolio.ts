@@ -48,6 +48,7 @@ export type Project = {
   title: string;
   category: "Software" | "Hardware";
   subtitle: string;
+  field: string;
   summary: string;
   technologies: readonly string[];
   status: string;
