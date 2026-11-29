@@ -10,7 +10,7 @@ export function FoundationSection() {
       <SectionHeading
         id="foundation-heading"
         number="04"
-        title="Foundation"
+        title="Education"
         description={sectionIntroductions.foundation}
         descriptor="Education / credentials"
       />

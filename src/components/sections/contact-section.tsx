@@ -1,4 +1,4 @@
-import { ArrowUpRight, Github, Linkedin } from "lucide-react";
+import { ArrowUpRight, Github, Linkedin, Mail } from "lucide-react";
 
 import { contact, profile } from "@/data/portfolio";
 
@@ -33,6 +33,7 @@ export function ContactSection() {
           </dl>
 
           <div className="contact-links" aria-label="Contact links">
+            <a href={`mailto:${profile.email}`}><span><Mail size={18} aria-hidden="true" /> Email me</span><ArrowUpRight size={16} aria-hidden="true" /></a>
             <a href={profile.github} target="_blank" rel="noreferrer">
               <span>
                 <Github size={18} aria-hidden="true" />
@@ -56,7 +57,7 @@ export function ContactSection() {
       <footer className="site-footer">
         <span>{profile.name}</span>
         <span>Computer Engineering / {profile.location}</span>
-        <a href="#index">Back to index ↑</a>
+        <a href="#index">Back to home ↑</a>
       </footer>
     </section>
   );

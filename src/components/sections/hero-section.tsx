@@ -1,4 +1,4 @@
-import { ArrowDown, ArrowUpRight, Github, Linkedin, MapPin } from "lucide-react";
+import { ArrowDown, ArrowUpRight, Github, Linkedin, MapPin, Mail, FileText } from "lucide-react";
 
 import { StatsSection } from "./stats-section";
 
@@ -9,7 +9,7 @@ export function HeroSection() {
     <section id="index" className="field-section hero-section" aria-labelledby="hero-title">
       <div className="hero-kicker">
         <span className="section-node" aria-hidden="true" />
-        <span>00 / Index</span>
+        <span>00 / Home</span>
       </div>
 
       <div className="hero-layout">
@@ -27,7 +27,9 @@ export function HeroSection() {
           </div>
 
           <div className="hero-actions">
-            <a className="action-link action-link--primary" href="#experience">
+            <a className="action-link action-link--primary" href={`mailto:${profile.email}`}><Mail size={16} aria-hidden="true" /> Email me</a>
+            <a className="action-link" href="/resume"><FileText size={16} aria-hidden="true" /> Resume</a>
+            <a className="action-link" href="#experience">
               {interfaceCopy.primaryCta}
               <ArrowDown size={16} aria-hidden="true" />
             </a>

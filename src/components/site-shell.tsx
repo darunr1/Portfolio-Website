@@ -30,7 +30,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
 
         <header className="mobile-header">
           <div className="mobile-header__topline">
-            <a className="mobile-identity" href="#index" aria-label="Back to portfolio index">
+            <a className="mobile-identity" href="#index" aria-label="Back to portfolio home">
               <span aria-hidden="true">DP</span>
               <strong>{profile.name}</strong>
             </a>

@@ -22,6 +22,7 @@ export type NowItem = {
 };
 
 export type Profile = {
+  email: string;
   name: string;
   shortRole: string;
   headline: string;

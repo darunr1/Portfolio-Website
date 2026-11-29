@@ -8,7 +8,7 @@ export function CapabilitiesSection() {
       <SectionHeading
         id="capabilities-heading"
         number="03"
-        title="Capability map"
+        title="Skills"
         description={sectionIntroductions.capabilities}
         descriptor="Domains / descriptions"
       />

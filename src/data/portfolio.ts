@@ -16,6 +16,7 @@ export const profile = {
   headline: "Building reliable systems from physical models to production software.",
   summary:
     "I'm Darun Prasath Ramalingam, a Computer Engineering sophomore at UTD. My work spans embedded validation, robotics, digital verification, and full-stack engineering.",
+  email: "dal055948@utdallas.edu",
   location: "Dallas–Fort Worth, Texas",
   opportunity:
     "Open to internships and co-ops in embedded systems, hardware validation, robotics, semiconductor engineering, and software systems.",
@@ -42,11 +43,11 @@ export const profile = {
 } as const satisfies Profile;
 
 export const navigation = [
-  { number: "00", id: "index", label: "Index" },
+  { number: "00", id: "index", label: "Home" },
   { number: "01", id: "experience", label: "Experience" },
-  { number: "02", id: "systems", label: "Selected projects" },
-  { number: "03", id: "capabilities", label: "Capability map" },
-  { number: "04", id: "foundation", label: "Foundation" },
+  { number: "02", id: "systems", label: "Projects" },
+  { number: "03", id: "capabilities", label: "Skills" },
+  { number: "04", id: "foundation", label: "Education" },
   { number: "05", id: "contact", label: "Contact" },
 ] satisfies readonly NavigationItem[];
 
