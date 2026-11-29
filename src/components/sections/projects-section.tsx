@@ -1,3 +1,7 @@
+"use client";
+
+import { useState } from "react";
+import "../engineering-lab.css";
 import "./projects.css";
 
 import Link from "next/link";
@@ -8,6 +12,8 @@ import { featuredProjects, sectionIntroductions } from "@/data/portfolio";
 import { SectionHeading } from "./section-heading";
 
 export function ProjectsSection() {
+  const [filter, setFilter] = useState<"All" | "Software" | "Hardware">("All");
+  const projects = featuredProjects.filter(project => filter === "All" || project.category === filter);
   return (
     <section id="systems" className="field-section" aria-labelledby="systems-heading">
       <SectionHeading
@@ -26,13 +32,14 @@ export function ProjectsSection() {
         </div>
         <a href="https://devpost.com/software/ithaca-zvo5kx?ref_content=my-projects-tab&ref_feature=my_projects" target="_blank" rel="noreferrer">Explore Ithaca <span className="sr-only">(opens in a new tab)</span><ArrowUpRight size={16} aria-hidden="true" /></a>
       </aside>
-      <ul className="portfolio-project-grid" aria-label="Six selected software and hardware projects">
-        {featuredProjects.map((project, index) => (
+      <div className="eng-filter" role="group" aria-label="Filter projects">{(["All", "Software", "Hardware"] as const).map(category => <button type="button" key={category} aria-pressed={filter === category} onClick={() => setFilter(category)}>{category}</button>)}</div>
+      <ul className="portfolio-project-grid" aria-label="Selected software and hardware projects">
+        {projects.map((project) => (
           <li key={project.slug}>
             <Link href={`/projects/${project.slug}`} className="portfolio-project-card" aria-labelledby={`project-${project.slug}`}>
               <div className="portfolio-project-card__top">
                 <span>{project.category === "Software" ? <Code2 size={17} aria-hidden="true" /> : <Cpu size={17} aria-hidden="true" />}{project.category} · {project.field}</span>
-                <span aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+                <span aria-hidden="true">{String(featuredProjects.findIndex(item => item.slug === project.slug) + 1).padStart(2, "0")}</span>
               </div>
               <h3 id={`project-${project.slug}`}>{project.title}</h3>
               <p className="portfolio-project-card__subtitle">{project.subtitle}</p>
