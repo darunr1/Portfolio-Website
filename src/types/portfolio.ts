@@ -1,12 +1,13 @@
 export type SectionId =
   | "index"
   | "systems"
+  | "lab"
   | "experience"
   | "capabilities"
   | "foundation"
   | "contact";
 
-export type SectionNumber = "00" | "01" | "02" | "03" | "04" | "05";
+export type SectionNumber = "00" | "01" | "02" | "02A" | "03" | "04" | "05";
 
 export type NavigationItem = {
   number: SectionNumber;
