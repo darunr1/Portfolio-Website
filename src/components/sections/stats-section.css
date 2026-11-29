@@ -1,0 +1,14 @@
+.engineering-snapshot { margin-top: clamp(2.5rem, 5vw, 4rem); width: 100%; padding: 1.6rem; border: 1px solid var(--accent-border); border-radius: .85rem; background: linear-gradient(135deg, var(--accent-soft), transparent 65%), var(--surface); }
+.engineering-snapshot__heading { text-align: center; margin-bottom: 1.5rem; }
+.engineering-snapshot__heading > p { color: var(--accent); font: 700 .65rem ui-monospace, monospace; text-transform: uppercase; letter-spacing: .14em; }
+.engineering-snapshot__heading h2 { margin: .55rem 0; font-family: ui-serif, Georgia, serif; font-size: clamp(1.6rem, 3vw, 2.3rem); line-height: 1.15; }
+.engineering-snapshot__heading > span { color: var(--muted); font-size: .8rem; }
+.engineering-snapshot__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; }
+.snapshot-stat { display: flex; flex-direction: column; align-items: center; padding: 1.4rem 1rem 1rem; border: 1px solid var(--line); border-radius: .45rem; background: var(--background); text-align: center; min-width: 0; }
+.snapshot-stat dt { order: 1; font-size: .85rem; font-weight: 700; }
+.snapshot-stat__number { order: 0; margin-bottom: .6rem; color: var(--accent); font-family: ui-monospace, monospace; font-size: clamp(2.7rem, 5vw, 4rem); font-weight: 600; letter-spacing: -.07em; line-height: 1; font-variant-numeric: tabular-nums; }
+.snapshot-stat__detail { order: 2; max-width: 34ch; margin-top: .6rem; color: var(--muted); font-size: .75rem; line-height: 1.6; }
+.snapshot-stat__source { order: 3; margin-top: auto; padding-top: .7rem; }
+.snapshot-stat__source a { display: inline-flex; min-height: 44px; align-items: center; gap: .4rem; font-size: .7rem; color: var(--accent); text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 35rem) { .engineering-snapshot { padding: 1rem; } .engineering-snapshot__grid { grid-template-columns: minmax(0, 1fr); } }
+@media (prefers-reduced-motion: no-preference) { .snapshot-stat { transition: border-color 180ms ease, box-shadow 180ms ease; } .snapshot-stat:hover { border-color: var(--accent-border); box-shadow: 0 8px 20px var(--card-shadow); } }

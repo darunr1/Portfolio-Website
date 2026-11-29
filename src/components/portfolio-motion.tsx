@@ -37,7 +37,7 @@ export function PortfolioMotion() {
           animation.onfinish = () => { animations.delete(animation); };
         });
       }, { threshold: .08 });
-      document.querySelectorAll(".section-heading, .portfolio-project-grid > li, .experience-entry, .capability-row, .foundation-primary, .hackuta-award, .now-panel").forEach((element) => observer?.observe(element));
+      document.querySelectorAll(".snapshot-stat, .engineering-snapshot__heading, .section-heading, .portfolio-project-grid > li, .experience-entry, .capability-row, .foundation-primary, .hackuta-award, .now-panel").forEach((element) => observer?.observe(element));
     };
     configureMotion();
     updateProgress();

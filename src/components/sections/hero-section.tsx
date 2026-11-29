@@ -1,5 +1,7 @@
 import { ArrowDown, ArrowUpRight, Github, Linkedin, MapPin } from "lucide-react";
 
+import { StatsSection } from "./stats-section";
+
 import { interfaceCopy, profile } from "@/data/portfolio";
 
 export function HeroSection() {
@@ -89,6 +91,7 @@ export function HeroSection() {
           </div>
         </aside>
       </div>
+      <StatsSection />
     </section>
   );
 }
