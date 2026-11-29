@@ -23,10 +23,6 @@ export default function Home() {
         "@type": "CollegeOrUniversity",
         name: "The University of Texas at Dallas",
       },
-      {
-        "@type": "CollegeOrUniversity",
-        name: "Georgia Institute of Technology",
-      },
     ],
   };
 

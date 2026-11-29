@@ -14,7 +14,7 @@ export type NavigationItem = {
   label: string;
 };
 
-export type NowLabel = "Research" | "Education" | "Focus";
+export type NowLabel = "Building" | "Education" | "Focus";
 
 export type NowItem = {
   label: NowLabel;

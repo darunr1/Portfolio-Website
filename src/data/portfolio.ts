@@ -12,10 +12,10 @@ import type {
 
 export const profile = {
   name: "Darun Prasath Ramalingam",
-  shortRole: "Computer Engineering @ UTD · Research Assistant @ Georgia Tech",
+  shortRole: "Computer Engineering @ UTD",
   headline: "Building reliable systems from physical models to production software.",
   summary:
-    "I'm Darun Prasath Ramalingam, a Computer Engineering sophomore at UTD. My work spans semiconductor process modeling, embedded validation, robotics, digital verification, and full-stack engineering.",
+    "I'm Darun Prasath Ramalingam, a Computer Engineering sophomore at UTD. My work spans embedded validation, robotics, digital verification, and full-stack engineering.",
   location: "Dallas–Fort Worth, Texas",
   opportunity:
     "Open to internships and co-ops in embedded systems, hardware validation, robotics, semiconductor engineering, and software systems.",
@@ -24,9 +24,9 @@ export const profile = {
     "https://www.linkedin.com/in/darun-prasath-ramalingam-1676b9289/",
   now: [
     {
-      label: "Research",
+      label: "Building",
       value:
-        "Semiconductor Process Modeling Research Assistant, Georgia Institute of Technology",
+        "Software platforms and embedded systems, from Ithaca to AutoHIL",
     },
     {
       label: "Education",
@@ -36,7 +36,7 @@ export const profile = {
     {
       label: "Focus",
       value:
-        "Embedded validation · robotics · semiconductor modeling · software systems",
+        "Embedded validation · robotics · digital verification · software systems",
     },
   ],
 } as const satisfies Profile;
@@ -54,7 +54,7 @@ export const sectionIntroductions = {
   systems:
     "Three software projects. Three hardware projects. From AI-powered workspaces to embedded validation and digital design.",
   experience:
-    "A chronological ledger of research, physical-system integration, technical competition, and product engineering.",
+    "Experience in physical-system integration, technical competition, and product engineering.",
   capabilities:
     "Skills organized by engineering domain and tied to the work that demonstrates them.",
   foundation:
@@ -133,18 +133,6 @@ export const experiences = [
     ],
   },
   {
-    organization: "Georgia Institute of Technology",
-    role: "Semiconductor Process Modeling Research Assistant",
-    dates: "Aug 2026 – Present",
-    engagement: "Part-time",
-    workMode: "Remote",
-    location: "Atlanta, Georgia",
-    highlights: [
-      "Built workflows that generate simulation datasets and evaluate ML surrogates for physics-based models.",
-      "Analyzed process inputs, solver behavior, and modeling assumptions for semiconductor research.",
-    ],
-  },
-  {
     organization: "Business Professionals of America",
     role: "Competitor (C++ Programming)",
     dates: "Aug 2023 – May 2025",
@@ -171,15 +159,6 @@ export const experiences = [
 ] as const satisfies readonly Experience[];
 
 export const capabilityRows = [
-  {
-    domain: "Semiconductor & research",
-    skills: [
-      "Semiconductor Engineering",
-      "Process Modeling",
-      "Research Skills",
-    ],
-    evidence: ["Georgia Tech research"],
-  },
   {
     domain: "Embedded & physical systems",
     skills: [

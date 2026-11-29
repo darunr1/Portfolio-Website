@@ -1,0 +1,23 @@
+/* Keep only the section index beside a wider reading area. */
+@media (min-width: 84rem) {
+  .site-shell.site-shell {
+    grid-template-columns: 12.5rem minmax(0, 1fr);
+    max-width: none;
+    border-inline: 0;
+  }
+
+  .site-shell .site-rail {
+    top: max(1rem, calc(50vh - 9rem));
+    align-self: start;
+    min-height: 0;
+    max-height: calc(100vh - 2rem);
+    overflow-y: auto;
+    padding: .5rem 1rem;
+    border: 0;
+    background: transparent;
+  }
+
+  .site-shell .site-rail .section-index {
+    margin-top: 0;
+  }
+}
