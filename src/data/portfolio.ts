@@ -46,6 +46,7 @@ export const navigation = [
   { number: "00", id: "index", label: "Home" },
   { number: "01", id: "experience", label: "Experience" },
   { number: "02", id: "systems", label: "Projects" },
+  { number: "02A", id: "lab", label: "Engineering Lab" },
   { number: "03", id: "capabilities", label: "Skills" },
   { number: "04", id: "foundation", label: "Education" },
   { number: "05", id: "contact", label: "Contact" },
