@@ -4,6 +4,8 @@ import type { ReactNode } from "react";
 
 import { profile } from "@/data/portfolio";
 
+import { PortfolioMotion } from "./portfolio-motion";
+
 import { SectionIndex } from "./section-index";
 import { ThemeToggle } from "./theme-toggle";
 
@@ -15,8 +17,15 @@ export function SiteShell({ children }: { children: ReactNode }) {
       </a>
 
       <div className="site-shell">
+        <PortfolioMotion />
         <aside className="site-rail">
-          <SectionIndex />
+          <div className="navigation-panel">
+            <p className="navigation-panel__heading">On this page</p>
+            <SectionIndex />
+            <div className="navigation-progress" aria-hidden="true">
+              <span className="navigation-progress__fill" />
+            </div>
+          </div>
         </aside>
 
         <header className="mobile-header">
