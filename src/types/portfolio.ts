@@ -43,46 +43,15 @@ export type Contact = {
   body: string;
 };
 
-export type ProjectVisibility = "public" | "private";
-
-export type ProjectVisual =
-  | "screenshot"
-  | "autohil-flow"
-  | "fpga-flow"
-  | "telemetry-flow";
-
-export type ProjectStatus =
-  | "Built and deployment-configured; live demo not yet deployed"
-  | "STM32-targeted MVP with portable firmware, mock-serial testing, and documented hardware bring-up"
-  | "RTL implemented and verified in open-source simulation"
-  | "Host-simulated pipeline with STM32-oriented interfaces; hardware port remains documented work";
-
 export type Project = {
   slug: string;
   title: string;
-  productName?: string;
-  category: string;
-  problem: string;
+  category: "Software" | "Hardware";
+  subtitle: string;
   summary: string;
-  evidence: readonly string[];
   technologies: readonly string[];
-  status: ProjectStatus;
-  visibility: ProjectVisibility;
-  repositoryUrl?: string;
-  disclaimer?: string;
-  visual: ProjectVisual;
-  featured: boolean;
-};
-
-export type AdditionalProject = {
-  slug: string;
-  title: string;
-  summary: string;
-  status: "Repository is currently private";
-  visibility: "private";
-  repositoryUrl: null;
-  visual: "text-index";
-  featured: false;
+  status: string;
+  repositoryUrl: string;
 };
 
 export type Experience = {
