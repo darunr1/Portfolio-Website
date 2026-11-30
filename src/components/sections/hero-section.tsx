@@ -12,7 +12,7 @@ const workNotes = [
 export function HeroSection() {
   return (
     <section id="index" className="field-section hero-section" aria-labelledby="hero-title">
-      <p className="hero-eyebrow">Darun Prasath Ramalingam <span aria-hidden="true">*</span> University of Texas at Dallas</p>
+      <p className="hero-eyebrow">Darun Prasath Ramalingam <span aria-hidden="true">·</span> University of Texas at Dallas</p>
       <div className="hero-composition">
         <div className="hero-copy">
           <h1 id="hero-title"><span className="hero-title-line">Firmware for<br />a race car.</span><span className="hero-title-line hero-title-line--serif">Software<br />for people.</span></h1>
