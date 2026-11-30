@@ -53,3 +53,5 @@
 .eng-lab-footer { margin-top:1rem; font-size:.85rem; color:var(--accent); }
 @media(max-width:480px){ .eng-device { flex-direction:column; align-items:stretch; }.eng-device > span { text-align:center; transform:rotate(90deg); }.eng-controls button { flex:1 1 9rem; } }
 @media(prefers-reduced-motion:reduce){.eng-controls button,.eng-filter button{transition:none;}}
+/* Native meters otherwise retain browser-specific green fills. */
+.eng-factors meter { filter:grayscale(1); }

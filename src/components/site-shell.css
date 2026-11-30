@@ -118,3 +118,5 @@
   html { scroll-behavior:auto; }
   *, *::before, *::after { animation:none !important; transition:none !important; }
 }
+.minimal-portfolio .section-heading h2 { font-family:inherit; }
+.portfolio-header .theme-toggle .theme-toggle__label { display:none; }
