@@ -32,7 +32,7 @@
 .eng-leds span { font-size:.63rem; color:var(--muted); padding:.15rem .3rem; border:1px solid var(--line); opacity:.6; }
 .eng-leds span[data-on=true] { opacity:1; font-weight:700; border-color:currentColor; }
 .eng-leds span[data-on=true][data-kind=normal] { color:var(--accent); }
-.eng-leds span[data-on=true][data-kind=fault] { color:#c65d4b; }
+.eng-leds span[data-on=true][data-kind=fault] { color:var(--foreground); text-decoration:underline; text-decoration-style:double; }
 .eng-plot { width:100%; max-height:220px; color:var(--accent); background:var(--background); border:1px solid var(--line); }
 .eng-flow { display:grid; gap:.5rem; }
 .eng-flow details { border:1px solid var(--line); background:var(--surface); padding:.75rem 1rem; }

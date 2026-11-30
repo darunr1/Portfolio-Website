@@ -18,8 +18,8 @@ export function ProjectsSection() {
     <section id="systems" className="field-section" aria-labelledby="systems-heading">
       <SectionHeading
         id="systems-heading"
-        number="02"
-        title="Projects"
+        number="01"
+        title="Selected work"
         description={sectionIntroductions.systems}
         descriptor="03 software / 03 hardware"
       />
@@ -45,10 +45,10 @@ export function ProjectsSection() {
               <p className="portfolio-project-card__subtitle">{project.subtitle}</p>
               <p className="portfolio-project-card__summary">{project.summary}</p>
               <ul className="portfolio-project-card__tech" aria-label={`${project.title} technologies`}>
-                {project.technologies.map((technology) => <li key={technology}>{technology}</li>)}
+                {project.technologies.slice(0, 5).map((technology) => <li key={technology}>{technology}</li>)}
               </ul>
               <p className="portfolio-project-card__status">{project.status}</p>
-              <span className="portfolio-project-card__link">Read project story <ArrowUpRight size={16} aria-hidden="true" /></span>
+              <span className="portfolio-project-card__link">Explore project <ArrowUpRight size={16} aria-hidden="true" /></span>
             </Link>
           </li>
         ))}

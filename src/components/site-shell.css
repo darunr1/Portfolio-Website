@@ -1,144 +1,120 @@
-/* Center the page independently of the optional desktop navigation. */
-.site-shell.site-shell {
-  display: block;
-  max-width: none;
-  border-inline: 0;
+/* Monochrome editorial shell. Existing project stories retain their content. */
+.minimal-portfolio.site-shell { display:block; max-width:none; border:0; }
+.minimal-portfolio .reading-column { width: min(1120px, calc(100% - 96px)); max-width:none; margin:0 auto; text-align:left; }
+.portfolio-header { position:sticky; top:0; z-index:50; display:flex; align-items:center; justify-content:space-between; gap:2rem; min-height:86px; padding:0 max(48px, calc((100vw - 1120px) / 2)); border-bottom:1px solid var(--line); background:var(--background); }
+.portfolio-wordmark { font-size:1.7rem; font-weight:750; letter-spacing:-.08em; }
+.portfolio-wordmark span { color:var(--muted); }
+.portfolio-header nav { display:flex; gap:2rem; align-items:center; margin-left:auto; }
+.portfolio-header nav a { display:flex; align-items:center; min-height:44px; font-size:.8rem; color:var(--muted); transition:color .2s; }
+.portfolio-header nav a:hover { color:var(--foreground); }
+.portfolio-header .theme-toggle { border:0; padding:0; }
+.portfolio-header .theme-toggle__label { display:none; }
+.navigation-progress { position:absolute; bottom:-1px; left:0; width:100%; height:1px; }
+.navigation-progress__fill { display:block; height:100%; background:var(--foreground); transform:scaleX(0); transform-origin:left; }
+.minimal-portfolio .field-section { padding:100px 0; background:none; scroll-margin-top:85px; }
+.minimal-portfolio .field-section::before, .minimal-portfolio .field-section::after { display:none; }
+.minimal-portfolio .hero-section { min-height:0; padding-top:65px; padding-bottom:0; display:block; }
+.hero-eyebrow { display:flex; justify-content:space-between; gap:1rem; color:var(--muted); font-size:.72rem; letter-spacing:.06em; }
+.minimal-portfolio .hero-copy { max-width:none; text-align:left; }
+.minimal-portfolio .hero-copy h1 { max-width:none; margin:62px 0 35px; font-family:inherit; font-size:clamp(3.4rem,7.5vw,6.6rem); font-weight:500; line-height:1.04; letter-spacing:-.065em; text-wrap:initial; }
+.minimal-portfolio .hero-copy h1 span { color:var(--muted); }
+.hero-intro { display:flex; justify-content:space-between; align-items:center; gap:3rem; }
+.minimal-portfolio .hero-summary { max-width:49ch; margin:0; font-size:1rem; line-height:1.85; }
+.minimal-portfolio .hero-actions { flex-shrink:0; margin:0; display:flex; flex-direction:column; align-items:flex-start; gap:.5rem; }
+.minimal-portfolio .action-link { border-radius:0; font-weight:500; padding:.85rem 1.15rem; }
+.hero-text-link { display:inline-flex; gap:1rem; align-items:center; min-height:44px; font-size:.82rem; }
+.hero-footnote { display:flex; justify-content:space-between; gap:1rem; margin:58px 0 0; color:var(--muted); font-size:.72rem; }
+.hero-footnote > span:first-child { display:flex; align-items:center; gap:.6rem; }
+.hero-footnote i { width:6px; height:6px; background:var(--foreground); border-radius:50%; }
+.minimal-portfolio .engineering-snapshot { border:0; border-top:1px solid var(--line); border-radius:0; background:none; padding:30px 0 35px; margin-top:25px; }
+.minimal-portfolio .engineering-snapshot__heading { display:none; }
+.minimal-portfolio .engineering-snapshot__grid { grid-template-columns:repeat(4,minmax(0,1fr)); gap:0; }
+.minimal-portfolio .snapshot-stat { border:0; border-right:1px solid var(--line); border-radius:0; padding:0 24px; align-items:flex-start; background:none; text-align:left; }
+.minimal-portfolio .snapshot-stat:first-child { padding-left:0; }
+.minimal-portfolio .snapshot-stat:last-child { border:0; }
+.minimal-portfolio .snapshot-stat__number { font-family:inherit; font-size:2.7rem; font-weight:400; margin-bottom:14px; }
+.minimal-portfolio .snapshot-stat dt { font-size:.75rem; font-weight:500; }
+.minimal-portfolio .snapshot-stat__detail { font-size:.68rem; }
+.minimal-portfolio .snapshot-stat__source a { font-size:.66rem; }
+.minimal-portfolio .section-heading { display:grid; grid-template-columns:32px minmax(0,1fr) minmax(0,360px); gap:1.5rem; align-items:start; text-align:left; margin-bottom:45px; }
+.minimal-portfolio .section-heading__index { padding-top:.6rem; font-weight:400; color:var(--muted); }
+.minimal-portfolio .section-node, .minimal-portfolio .section-heading__descriptor, .minimal-portfolio .section-heading__rule { display:none; }
+.minimal-portfolio .section-heading h2 { font-size:clamp(2rem,4vw,3.2rem); font-weight:500; line-height:1.1; letter-spacing:-.05em; }
+.minimal-portfolio .section-heading__deck { grid-column:auto; display:block; max-width:none; margin:0; padding:0; border:0; }
+.minimal-portfolio .section-heading__deck p { font-size:.85rem; line-height:1.7; margin:0; }
+.minimal-portfolio .hackuta-award { padding:18px 0; margin-bottom:25px; border:0; border-block:1px solid var(--line); background:none; flex-wrap:wrap; }
+.minimal-portfolio .hackuta-award h3 { font-family:inherit; font-size:1rem; font-weight:500; }
+.minimal-portfolio .hackuta-award p { font-size:.6rem; color:var(--muted); }
+.minimal-portfolio .hackuta-award > svg { width:20px; }
+.minimal-portfolio .hackuta-award span { font-size:.73rem; }
+.minimal-portfolio .hackuta-award a { margin-left:auto; font-size:.75rem; }
+.minimal-portfolio .eng-filter { gap:.5rem; margin-bottom:25px; }
+.minimal-portfolio .eng-filter button { border:0; border-bottom:1px solid transparent; background:none; padding:.5rem .9rem; color:var(--muted); }
+.minimal-portfolio .eng-filter button[aria-pressed=true] { border-color:var(--foreground); color:var(--foreground); }
+.minimal-portfolio .portfolio-project-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 3rem; }
+.minimal-portfolio .portfolio-project-card { padding:32px 0; border:0; border-bottom:1px solid var(--line); background:none; box-shadow:none; text-align:left; }
+.minimal-portfolio .portfolio-project-card__top { justify-content:space-between; font-size:.65rem; color:var(--muted); margin-bottom:24px; }
+.minimal-portfolio .portfolio-project-card h3 { font-family:inherit; font-size:2rem; font-weight:500; }
+.minimal-portfolio .portfolio-project-card__subtitle { color:var(--muted); font-size:.8rem; font-weight:400; }
+.minimal-portfolio .portfolio-project-card__summary { font-size:.85rem; line-height:1.8; }
+.minimal-portfolio .portfolio-project-card__tech { justify-content:flex-start; gap:.5rem; }
+.minimal-portfolio .portfolio-project-card__tech li { background:none; padding:.2rem .45rem; border-color:var(--line); font-size:.65rem; }
+.minimal-portfolio .portfolio-project-card__link { border:0; justify-content:space-between; font-weight:500; padding-top:0; margin-top:0; }
+.minimal-portfolio .portfolio-project-card__status { font-size:.67rem; }
+.minimal-portfolio .experience-entry { grid-template-columns:140px minmax(0,1fr) minmax(0,1.2fr); gap:2rem; padding:30px 0; box-shadow:none; background:none; }
+.minimal-portfolio .experience-entry__track, .minimal-portfolio .experience-entry__evidence > .micro-label { display:none; }
+.minimal-portfolio .experience-entry__identity h3 { font-family:inherit; font-weight:500; }
+.minimal-portfolio .experience-entry__meta { justify-content:flex-start; }
+.minimal-portfolio .experience-entry__evidence li { font-size:.82rem; line-height:1.75; }
+.minimal-portfolio .capability-matrix, .minimal-portfolio .foundation-primary, .minimal-portfolio .foundation-credentials, .minimal-portfolio .contact-docket { background:none; box-shadow:none; border-color:var(--line); }
+.minimal-portfolio .foundation-primary h3, .minimal-portfolio .foundation-credentials h3, .minimal-portfolio .credential-record h4, .minimal-portfolio .contact-layout h3 { font-family:inherit; font-weight:500; }
+.minimal-portfolio .contact-copy > .micro-label { display:none; }
+.minimal-portfolio .contact-layout { gap:3rem; }
+.minimal-portfolio .site-footer { font-size:.7rem; }
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  .minimal-portfolio .portfolio-project-card { transition:transform .3s ease; }
+  .minimal-portfolio .portfolio-project-card:hover { transform:translateY(-4px); }
+  .portfolio-project-card__link svg, .hero-text-link svg { transition:transform .25s ease; }
+  .portfolio-project-card:hover .portfolio-project-card__link svg, .hero-text-link:hover svg { transform:translate(3px,-3px); }
 }
-.site-shell .reading-column {
-  width: 100%;
-  max-width: 76rem;
-  margin-inline: auto;
-  text-align: center;
+@media (prefers-reduced-motion:no-preference) {
+  .minimal-portfolio .hero-copy { animation:portfolio-arrive .9s cubic-bezier(.22,1,.36,1) both; }
 }
-.reading-column .section-heading {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: .8rem;
-  text-align: center;
+@keyframes portfolio-arrive { from { opacity:0; transform:translateY(18px); } to { opacity:1; transform:translateY(0); } }
+@media(max-width:800px) {
+  .minimal-portfolio .reading-column { width:calc(100% - 48px); }
+  .portfolio-header { padding:0 24px; min-height:72px; gap:1rem; }
+  .portfolio-header nav { gap:1rem; }
+  .hero-intro { display:block; }
+  .minimal-portfolio .hero-actions { flex-direction:row; align-items:center; gap:1.5rem; margin-top:25px; }
+  .minimal-portfolio .section-heading { grid-template-columns:24px minmax(0,1fr); gap:1rem; }
+  .minimal-portfolio .section-heading__deck { grid-column:2; }
+  .minimal-portfolio .experience-entry { grid-template-columns:110px minmax(0,1fr); gap:1rem; }
+  .minimal-portfolio .experience-entry__evidence { grid-column:2; }
+  .minimal-portfolio .engineering-snapshot__grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px 0; }
+  .minimal-portfolio .snapshot-stat:nth-child(3) { padding-left:0; }
+  .minimal-portfolio .snapshot-stat:nth-child(2) { border:0; }
 }
-.reading-column .section-heading__deck {
-  display: block;
-  max-width: 42rem;
-  margin-inline: auto;
+@media(max-width:540px) {
+  .portfolio-header { gap:.6rem; flex-wrap:wrap; padding-top:10px; padding-bottom:8px; }
+  .portfolio-header nav { order:3; width:100%; margin:0; justify-content:space-between; }
+  .portfolio-header .theme-toggle { margin-left:auto; }
+  .portfolio-header nav a { min-height:36px; font-size:.75rem; }
+  .hero-eyebrow { flex-direction:column; gap:.35rem; font-size:.65rem; }
+  .minimal-portfolio .hero-section { padding-top:36px; }
+  .minimal-portfolio .hero-copy h1 { font-size:clamp(2.65rem,9.5vw,3.7rem); margin:38px 0 25px; }
+  .minimal-portfolio .hero-summary { font-size:.9rem; }
+  .hero-footnote { flex-direction:column; margin-top:36px; font-size:.65rem; }
+  .minimal-portfolio .field-section { padding-block:65px; scroll-margin-top:110px; }
+  .minimal-portfolio .hero-section { padding-bottom:0; }
+  .minimal-portfolio .portfolio-project-grid { grid-template-columns:1fr; }
+  .minimal-portfolio .experience-entry { grid-template-columns:1fr; gap:1rem; }
+  .minimal-portfolio .experience-entry__evidence { grid-column:1; }
+  .minimal-portfolio .hackuta-award { gap:.75rem; }
+  .minimal-portfolio .hackuta-award a { margin-left:0; }
+  .minimal-portfolio .snapshot-stat { padding-right:12px; padding-left:16px; }
 }
-.reading-column .section-heading__rule { display: none; }
-.reading-column .hero-layout { grid-template-columns: minmax(0, 1fr); justify-items: center; }
-.reading-column .hero-copy { max-width: 56rem; text-align: center; }
-.reading-column .hero-copy h1,
-.reading-column .hero-summary { margin-inline: auto; }
-.reading-column .hero-kicker,
-.reading-column .hero-meta,
-.reading-column .hero-actions { justify-content: center; }
-.reading-column .now-panel { width: 100%; max-width: 44rem; }
-.reading-column .portfolio-project-card__top,
-.reading-column .portfolio-project-card__tech,
-.reading-column .capability-row__items { justify-content: center; }
-.reading-column .portfolio-project-card__top { gap: 1rem; }
-.reading-column .portfolio-project-card__link { justify-content: center; }
-.reading-column .portfolio-project-card__link > svg:last-of-type { margin-left: 0; }
-.reading-column .hackuta-award { justify-content: center; flex-wrap: wrap; }
-.reading-column .hackuta-award a { margin-left: 0; }
-.reading-column .experience-entry__meta { justify-content: center; }
-.reading-column .contact-layout h3 { margin-inline: auto; }
-@media (min-width: 84rem) {
-  .site-shell .reading-column { width: calc(100% - 26rem); }
-  .site-shell .site-rail {
-    position: fixed;
-    left: 1rem;
-    top: 50%;
-    transform: translateY(-50%);
-    width: 11rem;
-    min-height: 0;
-    max-height: calc(100vh - 2rem);
-    overflow-y: auto;
-    padding: .5rem 0;
-    border: 0;
-    background: transparent;
-  }
-  .site-shell .site-rail .section-index { margin-top: 0; }
-}
-.reading-column .hero-kicker { display: flex; }
-.reading-column .hero-kicker::after { display: none; }
-.reading-column .section-heading h2 { max-width: none; }
-@media (min-width: 64rem) {
-  .reading-column .experience-entry {
-    grid-template-columns: 2.5rem 6.5rem minmax(0, .9fr) minmax(0, 1.3fr);
-    gap: 1rem;
-  }
-  .reading-column .capability-matrix__header,
-  .reading-column .capability-row {
-    grid-template-columns: minmax(0, .85fr) minmax(0, 1.35fr) minmax(0, 1fr);
-    gap: 1rem;
-  }
-  .reading-column .foundation-primary { grid-template-columns: minmax(0, .85fr) minmax(0, 1.2fr); }
-  .reading-column .credential-record { grid-template-columns: 2.5rem minmax(0, 1fr) minmax(0, 1fr) auto; gap: 1rem; }
-}
-
-/* A compact navigation dock, connected visually to the reading column. */
-@media (min-width: 84rem) {
-  .site-shell .site-rail {
-    left: max(.5rem, calc((100vw - 76rem) / 2 - 12.5rem));
-    width: 12rem;
-    overflow: visible;
-    z-index: 20;
-  }
-  .navigation-panel {
-    padding: 1rem .6rem .7rem;
-    border: 1px solid var(--accent-border);
-    border-radius: .9rem;
-    background: color-mix(in srgb, var(--surface) 94%, transparent);
-    box-shadow: 0 16px 45px var(--card-shadow);
-    backdrop-filter: blur(12px);
-    max-height: calc(100vh - 3rem);
-    overflow-y: auto;
-  }
-  .site-shell .site-rail::after {
-    content: "";
-    position: absolute;
-    top: 50%;
-    left: 100%;
-    width: .5rem;
-    height: 1px;
-    background: var(--accent-border);
-  }
-  .navigation-panel__heading {
-    padding: 0 .5rem .8rem;
-    color: var(--accent);
-    font: 700 .6rem ui-monospace, monospace;
-    letter-spacing: .14em;
-    text-transform: uppercase;
-  }
-  .navigation-panel .section-index__link {
-    padding: .25rem .4rem;
-    grid-template-columns: .5rem 1.4rem minmax(0, 1fr);
-    border: 1px solid transparent;
-    border-radius: .45rem;
-    font-size: .7rem;
-    transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
-  }
-  .navigation-panel .section-index__link:hover { transform: none; background: var(--accent-soft); }
-  .navigation-panel .section-index__link[aria-current="location"] {
-    border-color: var(--accent-border);
-    background: var(--accent-soft);
-    color: var(--accent);
-  }
-  .site-shell .navigation-panel .section-index::before { display: none; }
-  .navigation-progress { height: 2px; margin: .9rem .5rem .2rem; overflow: hidden; background: var(--line); }
-  .navigation-progress__fill { display: block; height: 100%; background: var(--accent); transform: scaleX(0); transform-origin: left; }
-}
-@media (prefers-reduced-motion: no-preference) {
-  .reading-column .hero-copy { animation: portfolio-arrive 850ms cubic-bezier(.22,1,.36,1) both; }
-  .portfolio-project-card { transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease, background-color 220ms ease; }
-  .portfolio-project-card__link svg:last-of-type,
-  .hackuta-award a svg { transition: transform 180ms ease; }
-  .portfolio-project-card__link:hover svg:last-of-type,
-  .hackuta-award a:hover svg { transform: translate(3px, -3px); }
-  @media (hover: hover) {
-    .portfolio-project-card:hover { transform: translateY(-5px); box-shadow: 0 14px 30px var(--card-shadow); }
-  }
-}
-@keyframes portfolio-arrive {
-  from { opacity: .2; transform: translateY(18px); }
-  to { opacity: 1; transform: translateY(0); }
+@media(prefers-reduced-motion:reduce) {
+  html { scroll-behavior:auto; }
+  *, *::before, *::after { animation:none !important; transition:none !important; }
 }

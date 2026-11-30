@@ -2,57 +2,24 @@
 
 :root,
 :root[data-theme="dark"] {
-  --background: #10110d;
-  --foreground: #f2efe5;
-  --muted: #aaa697;
-  --surface: #171812;
-  --surface-soft: #1d1f18;
-  --surface-raised: #1b1d16;
-  --line: #35372e;
-  --line-strong: #4b4e40;
-  --rule-faint: rgba(183, 201, 130, 0.055);
-  --texture-dot: rgba(183, 201, 130, 0.14);
-  --accent: #b7c982;
-  --accent-contrast: #11130d;
-  --accent-soft: rgba(183, 201, 130, 0.1);
-  --accent-border: rgba(183, 201, 130, 0.36);
-  --accent-glow: transparent;
-  --chip: #2f3128;
-  --chip-text: #ded8c4;
-  --card-shadow: rgba(0, 0, 0, 0.2);
-  --nav-bg: #10110d;
-  --quiet: #bbb7a8;
-  --muted-strong: #c0bcad;
-  --code-bg: #24261e;
-  --image-filter: brightness(0.96) saturate(0.92);
-  color-scheme: dark;
+  --background: #0a0a0a; --foreground: #f5f5f5; --muted: #a3a3a3;
+  --surface: #101010; --surface-soft: #171717; --surface-raised: #191919;
+  --line: #292929; --line-strong: #454545; --rule-faint: transparent;
+  --texture-dot: transparent; --accent: #f5f5f5; --accent-contrast: #0a0a0a;
+  --accent-soft: #ffffff08; --accent-border: #ffffff38; --accent-glow: transparent;
+  --chip: #151515; --chip-text: #c4c4c4; --card-shadow: transparent;
+  --nav-bg: #0a0a0a; --quiet: #a3a3a3; --muted-strong: #c4c4c4;
+  --code-bg: #171717; --image-filter: grayscale(1); color-scheme: dark;
 }
-
 :root[data-theme="light"] {
-  --background: #f3f0ea;
-  --foreground: #191b18;
-  --muted: #666b62;
-  --surface: #f8f6f0;
-  --surface-soft: #ece7dc;
-  --surface-raised: #fbf9f3;
-  --line: #cfcbc0;
-  --line-strong: #aaa99f;
-  --rule-faint: rgba(90, 111, 59, 0.065);
-  --texture-dot: rgba(90, 111, 59, 0.17);
-  --accent: #5a6f3b;
-  --accent-contrast: #fbfaf4;
-  --accent-soft: rgba(90, 111, 59, 0.09);
-  --accent-border: rgba(90, 111, 59, 0.38);
-  --accent-glow: transparent;
-  --chip: #e6e0d2;
-  --chip-text: #514f48;
-  --card-shadow: rgba(40, 38, 31, 0.08);
-  --nav-bg: #f3f0ea;
-  --quiet: #5b5f57;
-  --muted-strong: #555a52;
-  --code-bg: #e9e4d8;
-  --image-filter: saturate(0.96);
-  color-scheme: light;
+  --background: #ffffff; --foreground: #111111; --muted: #626262;
+  --surface: #fafafa; --surface-soft: #f2f2f2; --surface-raised: #f5f5f5;
+  --line: #dedede; --line-strong: #b0b0b0; --rule-faint: transparent;
+  --texture-dot: transparent; --accent: #111111; --accent-contrast: #ffffff;
+  --accent-soft: #00000005; --accent-border: #00000038; --accent-glow: transparent;
+  --chip: #f5f5f5; --chip-text: #454545; --card-shadow: transparent;
+  --nav-bg: #ffffff; --quiet: #626262; --muted-strong: #454545;
+  --code-bg: #f2f2f2; --image-filter: grayscale(1); color-scheme: light;
 }
 
 * {
