@@ -136,8 +136,8 @@ export const experiences: readonly Experience[] = [
     // Official team avatar: github.com/DallasFormulaRacing
     logo: "/organizations/dfr.png",
     highlights: [
-      "Write C firmware for STM32 microcontrollers to decode CAN frames and send live vehicle telemetry to the Raspberry Pi dashboard.",
-      "Trace sensor readings from the CAN bus to the display, checking for dropped frames and flagging stale values.",
+      "Wrote C firmware for STM32 microcontrollers to decode CAN frames and send live vehicle telemetry to the Raspberry Pi dashboard.",
+      "Traced sensor readings from the CAN bus to the display, checked for dropped frames, and flagged stale values.",
     ],
     tags: ["Embedded C", "STM32", "CAN", "Raspberry Pi", "Telemetry"],
   },
@@ -150,8 +150,8 @@ export const experiences: readonly Experience[] = [
     // Official lab mark: nova-utd.github.io/assets/res/logo.svg
     logo: "/organizations/nova.svg",
     highlights: [
-      "Develop C++ and Python components for Navigator, the lab’s ROS 2 driving stack, and run them in Docker.",
-      "Trace GNSS, IMU, and wheel-speed messages in simulation to find delays that affect vehicle-state estimates.",
+      "Developed C++ and Python components for Navigator, the lab’s ROS 2 driving stack, and ran them in Docker.",
+      "Traced GNSS, IMU, and wheel-speed messages in simulation to find delays in vehicle-state updates.",
     ],
     tags: ["ROS 2", "C++", "Python", "Docker", "Linux", "Sensor Fusion", "Robotics", "Autonomous Systems"],
   },
@@ -164,8 +164,8 @@ export const experiences: readonly Experience[] = [
     // Official student branch profile image: linktr.ee/aiaa_utd
     logo: "/organizations/aiaa.png",
     highlights: [
-      "Support Comet Rocketry’s avionics team, with a focus on the electronics that connect onboard cameras and sensors.",
-      "Planned work includes checking pin assignments and power requirements in Altium Designer and testing prototype boards on the bench.",
+      "Supported Comet Rocketry’s avionics team, with a focus on the electronics that connect onboard cameras and sensors.",
+      "Planned next steps included checking pin assignments and power requirements in Altium Designer and bench-testing prototype boards.",
     ],
     tags: ["Altium Designer", "PCB Design", "Circuit Design", "Avionics", "Electronics", "Hardware Testing"],
   },
@@ -177,8 +177,8 @@ export const experiences: readonly Experience[] = [
     location: "Richardson, TX",
     workMode: "Hybrid",
     highlights: [
-      "Build a short-form video pipeline that generates scripts with language models, creates narration through text-to-speech APIs, and renders the final cut with FFmpeg.",
-      "Run video jobs asynchronously in Next.js and TypeScript, track their progress in PostgreSQL through Prisma, and test the workflow in CI.",
+      "Built a short-form video pipeline that combined language-model scripts, text-to-speech narration, and FFmpeg rendering.",
+      "Ran video jobs asynchronously in Next.js and TypeScript, tracked their progress in PostgreSQL through Prisma, and tested the workflow in CI.",
     ],
     tags: ["TypeScript", "Next.js", "PostgreSQL", "Prisma", "FFmpeg"],
   },
