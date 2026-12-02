@@ -31,7 +31,9 @@ export function ExperienceSection() {
                 </p>
               </header>
               <div className="role-description">
-                {experience.highlights.map((line) => <p key={line}>{line}</p>)}
+                <ul className="role-highlights">
+                  {experience.highlights.map((line) => <li key={line}>{line}</li>)}
+                </ul>
                 <ul className="role-tags" aria-label="Technical focus">
                   {experience.tags.map((tag) => <li key={tag}>{tag}</li>)}
                 </ul>

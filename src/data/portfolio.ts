@@ -136,8 +136,8 @@ export const experiences: readonly Experience[] = [
     // Official team avatar: github.com/DallasFormulaRacing
     logo: "/organizations/dfr.png",
     highlights: [
-      "I wrote STM32 firmware in C to decode CAN frames for the car’s Raspberry Pi dashboard. Timestamps and stale-message checks help the driver tell when a reading is out of date.",
-      "On the bench, I checked CAN buffering and frame loss. I also support integration of the tractive-system status indicator with battery and insulation-monitor fault signals.",
+      "Write C firmware for STM32 microcontrollers to decode CAN frames and send live vehicle telemetry to the Raspberry Pi dashboard.",
+      "Trace sensor readings from the CAN bus to the display, checking for dropped frames and flagging stale values.",
     ],
     tags: ["Embedded C", "STM32", "CAN", "Raspberry Pi", "Telemetry"],
   },
@@ -150,8 +150,8 @@ export const experiences: readonly Experience[] = [
     // Official lab mark: nova-utd.github.io/assets/res/logo.svg
     logo: "/organizations/nova.svg",
     highlights: [
-      "I work on vehicle-state messages and sensor interfaces in Navigator, the lab’s ROS 2 autonomy stack. I use C++ and Python in a Linux and Docker environment.",
-      "I use simulation to study how GNSS, IMU, and wheel-speed data contribute to a vehicle’s motion estimate. I trace message timing and delivery when sensor updates arrive late.",
+      "Develop C++ and Python components for Navigator, the lab’s ROS 2 driving stack, and run them in Docker.",
+      "Trace GNSS, IMU, and wheel-speed messages in simulation to find delays that affect vehicle-state estimates.",
     ],
     tags: ["ROS 2", "C++", "Python", "Docker", "Linux", "Sensor Fusion", "Robotics", "Autonomous Systems"],
   },
@@ -164,8 +164,8 @@ export const experiences: readonly Experience[] = [
     // Official student branch profile image: linktr.ee/aiaa_utd
     logo: "/organizations/aiaa.png",
     highlights: [
-      "I work on avionics with Comet Rocketry, UT Dallas’s competition rocketry team.",
-      "My planned work includes reviewing camera and sensor schematics in Altium Designer, checking connector pinouts and power requirements, and supporting prototype board bring-up and testing.",
+      "Support Comet Rocketry’s avionics team, with a focus on the electronics that connect onboard cameras and sensors.",
+      "Planned work includes checking pin assignments and power requirements in Altium Designer and testing prototype boards on the bench.",
     ],
     tags: ["Altium Designer", "PCB Design", "Circuit Design", "Avionics", "Electronics", "Hardware Testing"],
   },
@@ -177,8 +177,8 @@ export const experiences: readonly Experience[] = [
     location: "Richardson, TX",
     workMode: "Hybrid",
     highlights: [
-      "I build the pipeline that turns a script into a narrated video, from text-to-speech generation through FFmpeg rendering.",
-      "I work on background jobs in TypeScript and Next.js, store job state in PostgreSQL with Prisma, and test the workflow from generation to download.",
+      "Build a short-form video pipeline that generates scripts with language models, creates narration through text-to-speech APIs, and renders the final cut with FFmpeg.",
+      "Run video jobs asynchronously in Next.js and TypeScript, track their progress in PostgreSQL through Prisma, and test the workflow in CI.",
     ],
     tags: ["TypeScript", "Next.js", "PostgreSQL", "Prisma", "FFmpeg"],
   },
@@ -190,8 +190,8 @@ export const experiences: readonly Experience[] = [
     location: "Frisco, TX",
     workMode: "On-site",
     highlights: [
-      "I competed in seasonal C++ programming events, solving timed problems with control structures, functions, and data structures.",
-      "I practiced debugging and refining solutions under competition time limits.",
+      "Solved timed C++ problems by breaking them into functions and choosing data structures that fit each task.",
+      "Debugged incorrect results and refined algorithms within competition time limits.",
     ],
     tags: ["C++", "Algorithms", "Data Structures"],
   },
@@ -203,8 +203,8 @@ export const experiences: readonly Experience[] = [
     location: "Santa Clara, CA",
     workMode: "Remote",
     highlights: [
-      "I developed and tested Python features for a student-facing college application platform.",
-      "I helped plan features, test the interface, and debug student workflows.",
+      "Built and tested Python features for students managing their college applications.",
+      "Helped plan features, tested the interface from a student’s perspective, and debugged issues with the development team.",
     ],
     tags: ["Python", "UI Testing", "Debugging"],
   },
