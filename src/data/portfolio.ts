@@ -55,8 +55,6 @@ export const navigation = [
 export const sectionIntroductions = {
   systems:
     "Three software projects. Three hardware projects. From AI-powered workspaces to embedded validation and digital design.",
-  experience:
-    "Select a role for technical details.",
   capabilities:
     "Tools and methods I use, with examples of where I’ve applied them.",
   foundation:
@@ -183,6 +181,19 @@ export const experiences: readonly Experience[] = [
       "I work on background jobs in TypeScript and Next.js, store job state in PostgreSQL with Prisma, and test the workflow from generation to download.",
     ],
     tags: ["TypeScript", "Next.js", "PostgreSQL", "Prisma", "FFmpeg"],
+  },
+  {
+    organization: "Business Professionals of America (BPA)",
+    role: "Competitor (C++ Programming)",
+    category: "Software · Competitive Programming",
+    dates: "Aug 2023 – May 2025",
+    location: "Frisco, TX",
+    workMode: "On-site",
+    highlights: [
+      "I competed in seasonal C++ programming events, solving timed problems with control structures, functions, and data structures.",
+      "I practiced debugging and refining solutions under competition time limits.",
+    ],
+    tags: ["C++", "Algorithms", "Data Structures"],
   },
   {
     organization: "Comet",

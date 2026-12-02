@@ -1,7 +1,6 @@
 import Image from "next/image";
-import { ChevronDown } from "lucide-react";
 
-import { experiences, sectionIntroductions } from "@/data/portfolio";
+import { experiences } from "@/data/portfolio";
 import { SectionHeading } from "./section-heading";
 
 export function ExperienceSection() {
@@ -11,39 +10,33 @@ export function ExperienceSection() {
         id="experience-heading"
         number="02"
         title="Experience"
-        description={sectionIntroductions.experience}
         descriptor="Engineering roles"
       />
       <ol className="experience-ledger">
         {experiences.map((experience) => (
           <li key={experience.organization}>
-            <details className="role-record">
-              <summary className="role-summary">
-                <span className="role-context">
-                  <span>{experience.category}</span>
-                  <span>{experience.dates}</span>
-                </span>
-                <span className="role-identity">
-                  <strong>{experience.role}</strong>
-                  <span>{experience.organization}</span>
-                </span>
-                <ChevronDown size={18} aria-hidden="true" />
-              </summary>
-              <div className="role-details">
-                <div className="role-location">
+            <article className="role-record">
+              <header className="role-identity">
+                <p className="role-organization">
                   {experience.logo && (
-                    <Image unoptimized src={experience.logo} width={48} height={48} alt="" />
+                    <Image unoptimized src={experience.logo} width={30} height={30} alt="" />
                   )}
+                  {experience.organization}
+                </p>
+                <h3>{experience.role}</h3>
+                <p className="role-category">{experience.category}</p>
+                <p className="role-meta">
+                  <span>{experience.dates}</span>
                   <span>{[experience.location, experience.workMode].filter(Boolean).join(" · ")}</span>
-                </div>
-                <div className="role-description">
-                  {experience.highlights.map((line) => <p key={line}>{line}</p>)}
-                  <ul className="role-tags" aria-label="Technical focus">
-                    {experience.tags.map((tag) => <li key={tag}>{tag}</li>)}
-                  </ul>
-                </div>
+                </p>
+              </header>
+              <div className="role-description">
+                {experience.highlights.map((line) => <p key={line}>{line}</p>)}
+                <ul className="role-tags" aria-label="Technical focus">
+                  {experience.tags.map((tag) => <li key={tag}>{tag}</li>)}
+                </ul>
               </div>
-            </details>
+            </article>
           </li>
         ))}
       </ol>

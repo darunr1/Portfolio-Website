@@ -62,49 +62,24 @@
 .minimal-portfolio .portfolio-project-card__link { border:0; justify-content:space-between; font-weight:500; padding-top:0; margin-top:0; }
 .minimal-portfolio .portfolio-project-card__status { font-size:.67rem; }
 .role-record {
-  --role-columns: minmax(12rem, .85fr) minmax(0, 2fr) 1.25rem;
+  display: grid;
+  grid-template-columns: minmax(14rem, .9fr) minmax(0, 1.55fr);
+  gap: 1rem clamp(2rem, 5vw, 5rem);
+  align-items: start;
+  padding: clamp(1.4rem, 3vw, 2.2rem) 0;
   border-bottom: 1px solid var(--line);
 }
-.role-summary, .role-details {
-  display: grid;
-  grid-template-columns: var(--role-columns);
-  column-gap: clamp(1rem, 4vw, 3rem);
-  padding-inline: .75rem;
-}
-.role-summary {
-  align-items: center;
-  padding-block: 1.35rem;
-  cursor: pointer;
-  list-style: none;
-}
-.role-summary::-webkit-details-marker { display: none; }
-.role-summary:focus-visible { outline: 2px solid var(--foreground); outline-offset: -2px; }
-.role-context, .role-identity, .role-location { display: grid; gap: .35rem; }
-.role-context, .role-location, .role-identity > span { color: var(--muted); font-size: .8rem; }
-.role-context > span:first-child { color: var(--foreground); }
-.role-identity strong { font-size: clamp(1.08rem, 2vw, 1.42rem); font-weight: 500; line-height: 1.2; }
-.role-record[open] .role-summary > svg { transform: rotate(180deg); }
-.role-details { align-items: start; padding-bottom: 1.4rem; }
-.role-location { align-content: start; gap: .65rem; }
-.role-location img { object-fit: contain; background: white; padding: 3px; filter: grayscale(1); }
-.role-description { grid-column: 2 / -1; max-width: 70ch; font-size: .88rem; line-height: 1.65; }
-.role-description p + p { margin-top: .6rem; }
-.role-tags { display: flex; flex-wrap: wrap; gap: .4rem .9rem; padding: 0; margin: .85rem 0 0; list-style: none; font-size: .73rem; color: var(--muted); }
-@media (hover: hover) {
-  .role-summary:hover { background: var(--surface-raised); }
-}
-@media (prefers-reduced-motion: no-preference) {
-  .role-summary { transition: background-color .18s ease; }
-  .role-summary > svg { transition: transform .18s ease; }
-}
-@media (max-width: 640px) {
-  .role-summary, .role-details { grid-template-columns: minmax(0, 1fr) auto; row-gap: .75rem; }
-  .role-identity { grid-column: 1; grid-row: 1; }
-  .role-summary > svg { grid-column: 2; grid-row: 1; }
-  .role-context { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: .25rem 1rem; }
-  .role-description, .role-location { grid-column: 1 / -1; }
-  .role-location { display: flex; align-items: center; }
-  .role-location img { width: 32px; height: 32px; }
+.role-identity { display: grid; gap: .45rem; }
+.role-organization { display: flex; align-items: center; gap: .65rem; font-size: .85rem; }
+.role-organization img { flex: none; object-fit: contain; background: white; padding: 2px; filter: grayscale(1); }
+.role-identity h3 { font: inherit; font-size: clamp(1.12rem, 2vw, 1.4rem); font-weight: 500; line-height: 1.25; }
+.role-category, .role-meta { color: var(--muted); font-size: .78rem; line-height: 1.6; }
+.role-meta { display: flex; flex-wrap: wrap; gap: .1rem .75rem; }
+.role-description { max-width: 70ch; font-size: .9rem; line-height: 1.65; }
+.role-description p + p { margin-top: .55rem; }
+.role-tags { display: flex; flex-wrap: wrap; gap: .25rem .9rem; padding: 0; margin: .75rem 0 0; list-style: none; font-size: .75rem; color: var(--muted); }
+@media (max-width: 700px) {
+  .role-record { grid-template-columns: minmax(0, 1fr); }
 }
 .minimal-portfolio .capability-matrix, .minimal-portfolio .foundation-primary, .minimal-portfolio .foundation-credentials, .minimal-portfolio .contact-docket { background:none; box-shadow:none; border-color:var(--line); }
 .minimal-portfolio .foundation-primary h3, .minimal-portfolio .foundation-credentials h3, .minimal-portfolio .credential-record h4, .minimal-portfolio .contact-layout h3 { font-family:inherit; font-weight:500; }
