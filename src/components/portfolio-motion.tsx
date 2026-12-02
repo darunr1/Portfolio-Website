@@ -7,20 +7,8 @@ export function PortfolioMotion() {
     const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
     const animations = new Set<Animation>();
     let observer: IntersectionObserver | undefined;
-    let frame = 0;
     let mutations: MutationObserver | undefined;
     const seen = new WeakSet<Element>();
-    const progress = document.querySelector<HTMLElement>(".navigation-progress__fill");
-
-    const updateProgress = () => {
-      frame = 0;
-      const distance = document.documentElement.scrollHeight - window.innerHeight;
-      const amount = distance > 0 ? Math.min(1, Math.max(0, window.scrollY / distance)) : 1;
-      if (progress) progress.style.transform = `scaleX(${amount})`;
-    };
-    const scheduleProgress = () => {
-      if (!frame) frame = requestAnimationFrame(updateProgress);
-    };
     const configureMotion = () => {
       observer?.disconnect();
       mutations?.disconnect();
@@ -42,7 +30,7 @@ export function PortfolioMotion() {
         });
       }, { threshold: .08 });
       const observeNewElements = () => {
-        document.querySelectorAll(".snapshot-stat, .section-heading, .portfolio-project-grid > li, .role-record, .capability-row, .foundation-primary, .credential-record, .hackuta-award, .work-note, .contact-copy, .contact-links a, .eng-demo").forEach((element) => {
+        document.querySelectorAll(".snapshot-stat, .section-heading, .portfolio-project-grid > li, .role-record, .capability-row, .foundation-primary, .credential-record, .hackuta-award, .contact-copy, .contact-links a, .eng-demo").forEach((element) => {
           if (!seen.has(element)) observer?.observe(element);
         });
       };
@@ -53,18 +41,12 @@ export function PortfolioMotion() {
       if (main) mutations.observe(main, { childList: true, subtree: true });
     };
     configureMotion();
-    updateProgress();
     preference.addEventListener("change", configureMotion);
-    window.addEventListener("scroll", scheduleProgress, { passive: true });
-    window.addEventListener("resize", scheduleProgress);
     return () => {
       observer?.disconnect();
       mutations?.disconnect();
       animations.forEach((animation) => animation.cancel());
-      cancelAnimationFrame(frame);
       preference.removeEventListener("change", configureMotion);
-      window.removeEventListener("scroll", scheduleProgress);
-      window.removeEventListener("resize", scheduleProgress);
     };
   }, []);
   return null;

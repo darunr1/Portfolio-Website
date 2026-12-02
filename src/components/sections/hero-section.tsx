@@ -1,36 +1,40 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
-import { StatsSection } from "./stats-section";
-import { profile } from "@/data/portfolio";
 
-const workNotes = [
-  { number: "01", title: "Dallas Formula Racing", detail: "Electric-vehicle firmware", href: "#experience" },
-  { number: "02", title: "Ithaca", detail: "HackUTA · Best Use of MongoDB", href: "/projects/ithaca" },
-  { number: "03", title: "AutoHIL", detail: "Embedded validation & fault testing", href: "/projects/autohil" },
-];
+import { profile } from "@/data/portfolio";
+import { StatsSection } from "./stats-section";
 
 export function HeroSection() {
   return (
-    <section id="index" className="field-section hero-section" aria-labelledby="hero-title">
-      <p className="hero-eyebrow">Darun Prasath Ramalingam <span aria-hidden="true">·</span> University of Texas at Dallas</p>
-      <div className="hero-composition">
-        <div className="hero-copy">
-          <h1 id="hero-title"><span className="hero-title-line">Firmware for<br />a race car.</span><span className="hero-title-line hero-title-line--serif">Software<br />for people.</span></h1>
-          <p className="hero-summary">{profile.summary}</p>
-          <div className="hero-actions">
-            <a className="action-link action-link--primary" href="#systems">See what I’m building <ArrowDown size={17} aria-hidden="true" /></a>
-            <a className="hero-text-link" href={`mailto:${profile.email}`}>Say hello <ArrowUpRight size={17} aria-hidden="true" /></a>
+    <section id="index" className="field-section landing" aria-labelledby="hero-title">
+      <div className="landing-spread">
+        <div className="landing-intro">
+          <p className="landing-byline">Computer Engineering <span>·</span> University of Texas at Dallas</p>
+          <h1 id="hero-title">Darun Prasath <em>Ramalingam</em></h1>
+          <p className="landing-lead">
+            At Dallas Formula Racing, I write the firmware that gets telemetry from the car to the driver’s dashboard.
+          </p>
+          <p className="landing-bio">
+            I’m a sophomore at UT Dallas. Outside the race team, I work on autonomous driving at NOVA Lab,
+            avionics with Comet Rocketry, and video software at Sequence AI.
+          </p>
+          <div className="landing-links">
+            <a href="#experience">Experience <ArrowDown size={15} aria-hidden="true" /></a>
+            <Link href="/resume">Résumé <ArrowUpRight size={15} aria-hidden="true" /></Link>
+            <a href={`mailto:${profile.email}`}>Summer 2027 inquiries <ArrowUpRight size={15} aria-hidden="true" /></a>
           </div>
         </div>
-        <aside className="work-notes" aria-label="A few things I work on">
-          <p className="work-notes__heading">A few things I work on <span aria-hidden="true">↙</span></p>
-          {workNotes.map(note => <Link className="work-note" key={note.number} href={note.href}>
-            <span className="work-note__number" aria-hidden="true">{note.number}</span>
-            <span><strong>{note.title}</strong><small>{note.detail}</small></span>
-            <ArrowUpRight size={19} aria-hidden="true" />
-          </Link>)}
-          <p className="work-notes__availability"><span aria-hidden="true" /> Open to internships & co-ops</p>
-        </aside>
+        <figure className="landing-photo">
+          <Image src="/photos/dfr-cockpit.webp" alt="A driver reaching for a switch beside the steering wheel of a Dallas Formula Racing car."
+            width={1152} height={768} sizes="(max-width: 760px) 95vw, 44vw" preload />
+          <figcaption>
+            <span>Inside the cockpit</span>
+            <a href="https://github.com/DallasFormulaRacing/DFRWebsite/blob/main/public/assets/NewPictures/car_dash.jpg">
+              Photo by Dallas Formula Racing <ArrowUpRight size={12} aria-hidden="true" />
+            </a>
+          </figcaption>
+        </figure>
       </div>
       <StatsSection />
     </section>
