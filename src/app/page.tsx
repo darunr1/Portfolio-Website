@@ -30,8 +30,8 @@ export default function Home() {
   return (
     <SiteShell>
       <HeroSection />
-      <ProjectsSection />
       <ExperienceSection />
+      <ProjectsSection />
       <EngineeringLab />
       <CapabilitiesSection />
       <FoundationSection />

@@ -8,7 +8,7 @@ export function ExperienceSection() {
     <section id="experience" className="field-section" aria-labelledby="experience-heading">
       <SectionHeading
         id="experience-heading"
-        number="02"
+        number="01"
         title="Experience"
         descriptor="Engineering roles"
       />

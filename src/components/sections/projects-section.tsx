@@ -18,7 +18,7 @@ export function ProjectsSection() {
     <section id="systems" className="field-section" aria-labelledby="systems-heading">
       <SectionHeading
         id="systems-heading"
-        number="01"
+        number="02"
         title="Selected work"
         description={sectionIntroductions.systems}
         descriptor="03 software / 03 hardware"
