@@ -2,14 +2,14 @@ import type { Metadata } from "next";
 
 import "./globals.css";
 
+const description = "Darun Prasath Ramalingam’s engineering portfolio at UT Dallas, spanning vehicle firmware, autonomous driving, rocket avionics, FPGA verification, and software development.";
+
 export const metadata: Metadata = {
   title: "Darun Prasath Ramalingam | Computer Engineering Portfolio",
-  description:
-    "Computer Engineering student at UTD building embedded validation systems, robotics integrations, digital verification tools, and full-stack software.",
+  description,
   openGraph: {
     title: "Darun Prasath Ramalingam — Computer Engineering Portfolio",
-    description:
-      "Selected work across embedded systems, robotics, FPGA verification, and full-stack engineering.",
+    description,
     type: "website",
   },
 };

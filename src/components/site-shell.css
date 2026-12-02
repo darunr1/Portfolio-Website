@@ -61,11 +61,51 @@
 .minimal-portfolio .portfolio-project-card__tech li { background:none; padding:.2rem .45rem; border-color:var(--line); font-size:.65rem; }
 .minimal-portfolio .portfolio-project-card__link { border:0; justify-content:space-between; font-weight:500; padding-top:0; margin-top:0; }
 .minimal-portfolio .portfolio-project-card__status { font-size:.67rem; }
-.minimal-portfolio .experience-entry { grid-template-columns:140px minmax(0,1fr) minmax(0,1.2fr); gap:2rem; padding:30px 0; box-shadow:none; background:none; }
-.minimal-portfolio .experience-entry__track, .minimal-portfolio .experience-entry__evidence > .micro-label { display:none; }
-.minimal-portfolio .experience-entry__identity h3 { font-family:inherit; font-weight:500; }
-.minimal-portfolio .experience-entry__meta { justify-content:flex-start; }
-.minimal-portfolio .experience-entry__evidence li { font-size:.82rem; line-height:1.75; }
+.role-record {
+  --role-columns: minmax(12rem, .85fr) minmax(0, 2fr) 1.25rem;
+  border-bottom: 1px solid var(--line);
+}
+.role-summary, .role-details {
+  display: grid;
+  grid-template-columns: var(--role-columns);
+  column-gap: clamp(1rem, 4vw, 3rem);
+  padding-inline: .75rem;
+}
+.role-summary {
+  align-items: center;
+  padding-block: 1.35rem;
+  cursor: pointer;
+  list-style: none;
+}
+.role-summary::-webkit-details-marker { display: none; }
+.role-summary:focus-visible { outline: 2px solid var(--foreground); outline-offset: -2px; }
+.role-context, .role-identity, .role-location { display: grid; gap: .35rem; }
+.role-context, .role-location, .role-identity > span { color: var(--muted); font-size: .8rem; }
+.role-context > span:first-child { color: var(--foreground); }
+.role-identity strong { font-size: clamp(1.08rem, 2vw, 1.42rem); font-weight: 500; line-height: 1.2; }
+.role-record[open] .role-summary > svg { transform: rotate(180deg); }
+.role-details { align-items: start; padding-bottom: 1.4rem; }
+.role-location { align-content: start; gap: .65rem; }
+.role-location img { object-fit: contain; background: white; padding: 3px; filter: grayscale(1); }
+.role-description { grid-column: 2 / -1; max-width: 70ch; font-size: .88rem; line-height: 1.65; }
+.role-description p + p { margin-top: .6rem; }
+.role-tags { display: flex; flex-wrap: wrap; gap: .4rem .9rem; padding: 0; margin: .85rem 0 0; list-style: none; font-size: .73rem; color: var(--muted); }
+@media (hover: hover) {
+  .role-summary:hover { background: var(--surface-raised); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .role-summary { transition: background-color .18s ease; }
+  .role-summary > svg { transition: transform .18s ease; }
+}
+@media (max-width: 640px) {
+  .role-summary, .role-details { grid-template-columns: minmax(0, 1fr) auto; row-gap: .75rem; }
+  .role-identity { grid-column: 1; grid-row: 1; }
+  .role-summary > svg { grid-column: 2; grid-row: 1; }
+  .role-context { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: .25rem 1rem; }
+  .role-description, .role-location { grid-column: 1 / -1; }
+  .role-location { display: flex; align-items: center; }
+  .role-location img { width: 32px; height: 32px; }
+}
 .minimal-portfolio .capability-matrix, .minimal-portfolio .foundation-primary, .minimal-portfolio .foundation-credentials, .minimal-portfolio .contact-docket { background:none; box-shadow:none; border-color:var(--line); }
 .minimal-portfolio .foundation-primary h3, .minimal-portfolio .foundation-credentials h3, .minimal-portfolio .credential-record h4, .minimal-portfolio .contact-layout h3 { font-family:inherit; font-weight:500; }
 .minimal-portfolio .contact-copy > .micro-label { display:none; }
@@ -90,8 +130,6 @@
   .minimal-portfolio .hero-actions { flex-direction:row; align-items:center; gap:1.5rem; margin-top:25px; }
   .minimal-portfolio .section-heading { grid-template-columns:24px minmax(0,1fr); gap:1rem; }
   .minimal-portfolio .section-heading__deck { grid-column:2; }
-  .minimal-portfolio .experience-entry { grid-template-columns:110px minmax(0,1fr); gap:1rem; }
-  .minimal-portfolio .experience-entry__evidence { grid-column:2; }
   .minimal-portfolio .engineering-snapshot__grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px 0; }
   .minimal-portfolio .snapshot-stat:nth-child(3) { padding-left:0; }
   .minimal-portfolio .snapshot-stat:nth-child(2) { border:0; }
@@ -109,8 +147,6 @@
   .minimal-portfolio .field-section { padding-block:65px; scroll-margin-top:110px; }
   .minimal-portfolio .hero-section { padding-bottom:0; }
   .minimal-portfolio .portfolio-project-grid { grid-template-columns:1fr; }
-  .minimal-portfolio .experience-entry { grid-template-columns:1fr; gap:1rem; }
-  .minimal-portfolio .experience-entry__evidence { grid-column:1; }
   .minimal-portfolio .hackuta-award { gap:.75rem; }
   .minimal-portfolio .hackuta-award a { margin-left:0; }
   .minimal-portfolio .snapshot-stat { padding-right:12px; padding-left:16px; }

@@ -1,5 +1,5 @@
 import { ArrowUpRight } from "lucide-react";
-import { featuredProjects, projectTitle } from "@/data/portfolio";
+import { experiences, featuredProjects, projectTitle } from "@/data/portfolio";
 import "./stats-section.css";
 
 // Test counts describe documented suites, not a live CI result or hardware benchmark.
@@ -21,9 +21,10 @@ const stats = [
     link: "View documented suite", href: "https://github.com/darunr1/Synapse#current-project-status", external: true,
   },
   {
-    value: "19", label: "Telemetry pipeline tests",
-    detail: `${projectTitle("pulse")} · hardware-free host testing with a built-in simulator`,
-    link: "View documented suite", href: "https://github.com/darunr1/Pulse#running-tests", external: true,
+    value: String(experiences.filter((role) => role.dates.endsWith("Present")).length).padStart(2, "0"),
+    label: "Current engineering roles",
+    detail: "Vehicle firmware, autonomy, avionics, and software",
+    link: "Explore experience", href: "#experience", external: false,
   },
 ];
 
@@ -32,8 +33,8 @@ export function StatsSection() {
     <section className="engineering-snapshot" aria-labelledby="snapshot-heading">
       <header className="engineering-snapshot__heading">
         <p>Engineering snapshot</p>
-        <h2 id="snapshot-heading">Proof behind the projects.</h2>
-        <span>Projects, recognition, and the tests behind the build.</span>
+        <h2 id="snapshot-heading">Engineering at a glance</h2>
+        <span>Roles, projects, verification, and awards.</span>
       </header>
       <dl className="engineering-snapshot__grid">
         {stats.map((stat) => (

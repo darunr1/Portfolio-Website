@@ -61,17 +61,21 @@ export type Experience = {
   organization: string;
   role: string;
   dates: string;
-  engagement: string;
-  workMode: "Remote" | "Hybrid" | "On-site";
+  category: string;
+  logo?: string;
+  workMode?: "Remote" | "Hybrid" | "On-site";
+  tags: readonly string[];
   location: string;
   highlights: readonly [string, string];
 };
 
 export type CapabilityDomain =
-  | "Semiconductor & research"
-  | "Embedded & physical systems"
-  | "Software & computation"
-  | "Mathematical foundation";
+  | "Embedded & Firmware"
+  | "Electronics & Hardware Design"
+  | "Robotics & Autonomous Systems"
+  | "Digital Design & FPGA"
+  | "Software Engineering"
+  | "Testing & Development Tools";
 
 export type CapabilityRow = {
   domain: CapabilityDomain;

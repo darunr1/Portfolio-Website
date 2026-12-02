@@ -34,15 +34,15 @@ export function PortfolioMotion() {
           observer?.unobserve(entry.target);
           seen.add(entry.target);
           const animation = entry.target.animate(
-            [{ opacity: .15, transform: "translateY(28px)" }, { opacity: 1, transform: "translateY(0)" }],
-            { duration: 650, delay: Math.min(index * 65, 195), easing: "cubic-bezier(.22,1,.36,1)", fill: "backwards" },
+            [{ opacity: .15, transform: "translateY(14px)" }, { opacity: 1, transform: "translateY(0)" }],
+            { duration: 480, delay: Math.min(index * 65, 195), easing: "cubic-bezier(.22,1,.36,1)", fill: "backwards" },
           );
           animations.add(animation);
           animation.onfinish = () => { animations.delete(animation); };
         });
       }, { threshold: .08 });
       const observeNewElements = () => {
-        document.querySelectorAll(".snapshot-stat, .section-heading, .portfolio-project-grid > li, .experience-entry, .capability-row, .foundation-primary, .credential-record, .hackuta-award, .work-note, .contact-copy, .contact-links a, .eng-demo").forEach((element) => {
+        document.querySelectorAll(".snapshot-stat, .section-heading, .portfolio-project-grid > li, .role-record, .capability-row, .foundation-primary, .credential-record, .hackuta-award, .work-note, .contact-copy, .contact-links a, .eng-demo").forEach((element) => {
           if (!seen.has(element)) observer?.observe(element);
         });
       };

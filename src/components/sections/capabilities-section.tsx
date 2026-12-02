@@ -1,4 +1,4 @@
-import { capabilityRows, projectTechnologies, sectionIntroductions } from "@/data/portfolio";
+import { capabilityRows, sectionIntroductions } from "@/data/portfolio";
 
 import { SectionHeading } from "./section-heading";
 
@@ -17,7 +17,7 @@ export function CapabilitiesSection() {
         <div className="capability-matrix__header" role="row">
           <span role="columnheader">Domain</span>
           <span role="columnheader">Skills</span>
-          <span role="columnheader">Description</span>
+          <span role="columnheader">Applied in</span>
         </div>
         {capabilityRows.map((row, index) => (
           <div className="capability-row" role="row" key={row.domain}>
@@ -32,7 +32,7 @@ export function CapabilitiesSection() {
                 ))}
               </ul>
             </div>
-            <div role="cell" data-label="Description">
+            <div role="cell" data-label="Applied in">
               <ul className="capability-row__items capability-row__evidence">
                 {row.evidence.map((item) => (
                   <li key={item}>{item}</li>
@@ -43,14 +43,6 @@ export function CapabilitiesSection() {
         ))}
       </div>
 
-      <div className="project-technologies">
-        <span>Technologies used in projects</span>
-        <ul>
-          {projectTechnologies.map((technology) => (
-            <li key={technology}>{technology}</li>
-          ))}
-        </ul>
-      </div>
     </section>
   );
 }

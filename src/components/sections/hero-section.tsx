@@ -16,7 +16,7 @@ export function HeroSection() {
       <div className="hero-composition">
         <div className="hero-copy">
           <h1 id="hero-title"><span className="hero-title-line">Firmware for<br />a race car.</span><span className="hero-title-line hero-title-line--serif">Software<br />for people.</span></h1>
-          <p className="hero-summary">I’m a computer engineering sophomore working on electric-vehicle firmware with Dallas Formula Racing and building software projects of my own. I like getting into the details, figuring out what broke, and making it work.</p>
+          <p className="hero-summary">{profile.summary}</p>
           <div className="hero-actions">
             <a className="action-link action-link--primary" href="#systems">See what I’m building <ArrowDown size={17} aria-hidden="true" /></a>
             <a className="hero-text-link" href={`mailto:${profile.email}`}>Say hello <ArrowUpRight size={17} aria-hidden="true" /></a>
