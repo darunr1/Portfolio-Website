@@ -62,6 +62,24 @@ export const engineeringStudies: Record<ProjectSlug, Study> = {
     benchmark: "Record API p95, backtest duration and data freshness on a fixed universe, with dataset version and environment. Do not present simulated returns as real performance.",
     evidence: [{ label: "API contracts", path: "docs/api.md" }, { label: "Completion report", path: "COMPLETION_REPORT.md" }, { label: "Deployment checklist", path: "LAUNCH_CHECKLIST.md" }],
   },
+  aerodock: {
+    flow: [
+      { title: "Gazebo camera & ROS 2", detail: "Bridged camera frames and calibration metadata feed the simulated vision pipeline." },
+      { title: "AprilTag pose estimation", detail: "OpenCV estimates tag translation and transforms it into the PX4 local coordinate frame." },
+      { title: "Mission supervisor", detail: "Checks observation freshness and alignment before requesting bounded guidance or recovery." },
+      { title: "PX4 flight lifecycle", detail: "Coordinates Offboard guidance, terminal landing requests and observed landing state." },
+      { title: "Independent recording & evaluation", detail: "Logs and separate simulator truth enable post-run evaluation without providing ground truth to guidance." },
+    ],
+    decisions: [
+      { choice: "Calibrated corner-based pose", tradeoff: "Tests real camera geometry in simulation, but stationary calibration does not establish in-flight accuracy." },
+      { choice: "Freshness-gated descent", tradeoff: "Stops requesting descent when vision becomes invalid; actual braking dynamics must still be measured." },
+      { choice: "Paired offline benchmark", tradeoff: "Identical deterministic scenarios isolate controller gain effects, but perfect velocity tracking is not aircraft behavior." },
+    ],
+    checks: ["Verify ROS/PX4 stream readiness and stationary tag calibration in Gazebo.", "Compare controller settings over identical nominal and interruption scenarios in the offline plant.", "Require recovery or the expected abort on observation loss; distinguish landing requests from confirmed touchdown."],
+    metrics: [{ name: "Gazebo calibration", value: "30/30", basis: "Stationary frames at three offsets" }, { name: "Max pose error", value: "4.21 mm", basis: "Stationary Gazebo calibration, not touchdown error" }, { name: "Nominal landings", value: "10/10", basis: "Primary controller, offline plant" }, { name: "Median duration", value: "17.30 s", basis: "Offline nominal trials; baseline 19.10 s" }, { name: "Invalid descent ticks", value: "0/103", basis: "Primary controller, offline fault trials" }],
+    benchmark: "The paired offline report contains 30 trials, raw logs and plots. Next, run the 15 live SITL acceptance cases and independently record landing accuracy, recovery behavior and timeout outcomes.",
+    evidence: [{ label: "Architecture & decisions", path: "docs/architecture.md" }, { label: "Gazebo calibration", path: "docs/calibration.md" }, { label: "Experiment report", path: "docs/experiments.md" }, { label: "Benchmark plots", path: "results/phase2/offline/performance.png" }, { label: "Trial data", path: "results/phase2/offline/trials.csv" }, { label: "SITL test plan", path: "docs/validation.md" }],
+  },
   autohil: {
     flow: [
       { title: "Python test runner", detail: "Sends command sequences and evaluates expected responses." },

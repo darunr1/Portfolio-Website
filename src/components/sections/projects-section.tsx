@@ -21,7 +21,7 @@ export function ProjectsSection() {
         number="02"
         title="Selected work"
         description={sectionIntroductions.systems}
-        descriptor="03 software / 03 hardware"
+        descriptor={featuredProjects.filter(p => p.category === "Software").length.toString().padStart(2, "0") + " software / " + featuredProjects.filter(p => p.category === "Hardware").length.toString().padStart(2, "0") + " hardware"}
       />
       <aside className="hackuta-award" aria-label="HackUTA award">
         <Trophy size={26} aria-hidden="true" />

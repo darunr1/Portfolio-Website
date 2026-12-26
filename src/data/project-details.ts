@@ -29,6 +29,15 @@ export const projectDetails: Record<Slug, Detail> = {
     limits: "The public demo is not deployed. Simulated data and backtests are not live trading results; the application does not place real trades or promise investment returns.",
     next: "Complete production data and hosting setup, then evaluate data freshness, research usability, and reproducibility with pilot users."
   },
+  aerodock: {
+    role: "Robotics software and controls project",
+    problem: "A vision-guided quadrotor must align with a landing pad without relying on stale detections. AeroDock investigates repeatable precision landing and distinguishes a landing request from confirmed touchdown.",
+    contributions: ["Developed a ROS 2 and PX4 simulation pipeline for AprilTag detection, calibrated pose estimation, and local-frame guidance.", "Implemented bounded proportional velocity control, alignment dwell, stale-observation handling, recovery and abort logic.", "Built reproducible offline experiments comparing two controller gains, with logged outcomes and independent Gazebo calibration evidence."],
+    design: ["A downward-facing simulated camera provides AprilTag observations; calibrated OpenCV pose estimation transforms guidance into PX4 local coordinates.", "The mission supervisor validates observations, bounds guidance, and permits descent only after sustained alignment. Lost observations interrupt guidance.", "A flight lifecycle adapter coordinates PX4 Offboard and terminal landing, and requires independent landing-state evidence before completion."],
+    results: ["30 of 30 stationary Gazebo calibration frames passed across three known offsets; maximum horizontal pose error was 4.21 mm.", "The primary controller completed 10 of 10 nominal offline landings and passed all five fault checks; four interruptions recovered and one correctly aborted.", "Median nominal duration decreased from 19.10 s to 17.30 s (9.4%) relative to the slower-gain baseline in the offline plant.", "Zero descent requests across 103 invalid guidance ticks in the primary offline fault trials."],
+    limits: "Stationary camera calibration was verified in Gazebo. Landing benchmark results come from a separate idealized offline plant, not live PX4 landing trials or physical flights.",
+    next: "Complete the 15 planned live SITL acceptance trials, document touchdown and recovery behavior, and record a reproducible demonstration."
+  },
   autohil: {
     role: "Embedded firmware and validation tooling developer",
     problem: "Manual microcontroller checks are hard to repeat and compare. AutoHIL turns serial commands, sensor behavior, and fault states into structured test reports.",

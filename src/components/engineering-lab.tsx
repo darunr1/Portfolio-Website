@@ -11,7 +11,7 @@ export function EngineeringLab() {
   const [slug, setSlug] = useState<ProjectSlug>("autohil");
   const project = featuredProjects.find(p => p.slug === slug)!;
   return <section id="lab" className="field-section" aria-labelledby="lab-heading">
-    <SectionHeading id="lab-heading" number="02A" title="Engineering Lab" descriptor="06 interactive models" description="Explore system behavior directly: inject faults, examine protocol timing, and trace software workflows. Each model is explicitly separated from production and physical validation."/>
+    <SectionHeading id="lab-heading" number="02A" title="Engineering Lab" descriptor={String(featuredProjects.length).padStart(2, "0") + " interactive models"} description="Explore system behavior directly: inject faults, examine protocol timing, and trace software workflows. Each model is explicitly separated from production and physical validation."/>
     <div className="eng-filter" role="group" aria-label="Choose a project demonstration">
       {featuredProjects.map(p => <button key={p.slug} type="button" aria-pressed={slug === p.slug} onClick={() => setSlug(p.slug)}>{p.title}</button>)}
     </div>

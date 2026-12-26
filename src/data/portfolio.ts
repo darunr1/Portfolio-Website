@@ -54,7 +54,7 @@ export const navigation = [
 
 export const sectionIntroductions = {
   systems:
-    "Three software projects. Three hardware projects. From AI-powered workspaces to embedded validation and digital design.",
+    "Software and hardware projects spanning autonomous robotics, embedded validation, digital design, and AI-powered applications.",
   capabilities:
     "Tools and methods I use, with examples of where I’ve applied them.",
   foundation:
@@ -95,6 +95,15 @@ export const featuredProjects = [
     technologies: ["Python", "TypeScript", "Next.js", "React", "FastAPI", "PostgreSQL", "Redis", "Celery", "SQLAlchemy", "pandas", "NumPy", "Docker", "Recharts"],
     status: "Local demo · deployment configured",
     repositoryUrl: "https://github.com/darunr1/MarketIQ",
+  },
+  {
+    slug: "aerodock", title: "AeroDock", category: "Software",
+    field: "Robotics & Aerospace",
+    subtitle: "Autonomous Precision Landing",
+    summary: "Vision-guided landing for a simulated PX4 quadrotor using AprilTag pose estimation, bounded feedback control, and fault-aware mission supervision. Gazebo calibration and reproducible offline benchmarks quantify behavior.",
+    technologies: ["Python", "ROS 2 Jazzy", "PX4", "Gazebo Harmonic", "OpenCV", "AprilTag", "NumPy", "pytest", "Micro XRCE-DDS"],
+    status: "Gazebo calibration verified · 30 offline benchmark trials",
+    repositoryUrl: "https://github.com/darunr1/AeroDock",
   },
   {
     slug: "autohil", title: "AutoHIL", category: "Hardware",
@@ -226,8 +235,8 @@ export const capabilityRows = [
   },
   {
     domain: "Robotics & Autonomous Systems",
-    skills: ["ROS 2 Humble", "Sensor fusion", "Vehicle-state estimation", "Simulation"],
-    evidence: ["NOVA Lab"],
+    skills: ["ROS 2", "Sensor fusion", "Vehicle-state estimation", "PX4", "OpenCV", "Simulation"],
+    evidence: ["NOVA Lab", projectTitle("aerodock")],
   },
   {
     domain: "Digital Design & FPGA",

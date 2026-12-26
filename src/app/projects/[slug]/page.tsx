@@ -49,7 +49,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
       <section><h2>Interactive demonstration</h2><ProjectDemo slug={project.slug}/></section>
       <section><h2>Validation strategy</h2><ul>{study.checks.map(check => <li key={check}>{check}</li>)}</ul>
         <h3>Documented scope & evidence</h3><dl className="eng-metrics">{study.metrics.map(metric => <div key={metric.name}><dt>{metric.name}</dt><dd>{metric.value}</dd><small>{metric.basis}</small></div>)}</dl>
-        <h3>Benchmark plan</h3><p>{study.benchmark}</p><p className="eng-note">Performance measurements are not yet published here; the figures above describe documented scope, not fresh benchmark results.</p>
+        <h3>Benchmark plan</h3><p>{study.benchmark}</p><p className="eng-note">{project.slug === "aerodock" ? "The reported measurements are documented simulation results, not physical-flight performance." : "Performance measurements are not yet published here; the figures above describe documented scope, not fresh benchmark results."}</p>
         <div className="eng-evidence">{study.evidence.map(item => <a key={item.path} href={project.repositoryUrl + "/blob/main/" + item.path} target="_blank" rel="noreferrer">{item.label} ↗<span className="sr-only"> (opens in a new tab)</span></a>)}<a href={project.repositoryUrl + "/pulls?q=is%3Apr+is%3Aclosed"} target="_blank" rel="noreferrer">Contribution history ↗<span className="sr-only"> (opens in a new tab)</span></a></div>
       </section>
       <section className="detail-results"><h2>Results & evidence</h2><ul>{detail.results.map((item) => <li key={item}>{item}</li>)}</ul>

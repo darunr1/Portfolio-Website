@@ -101,11 +101,37 @@ function SynapseDemo() {
   </DemoFrame>;
 }
 
+function AeroDockDemo() {
+  const [visible, setVisible] = useState(true);
+  const [aligned, setAligned] = useState(false);
+  const [expired, setExpired] = useState(false);
+  const state = expired ? "ABORT" : !visible ? "RECOVER" : aligned ? "DESCEND" : "ALIGN";
+  return <DemoFrame title="AeroDock · landing guidance" note="Illustrative browser model of vision gating. It does not connect to ROS, PX4 or a physical vehicle.">
+    <svg className="eng-plot" viewBox="0 0 300 150" role="img" aria-label="Illustrative top-down vehicle alignment with a stationary landing pad">
+      <circle cx="150" cy="75" r="40" stroke="currentColor" opacity=".3" strokeDasharray="4 4" fill="none"/>
+      <rect x="134" y="59" width="32" height="32" rx="2" stroke="currentColor" fill="none" strokeWidth="2"/>
+      <path d="M142 67h16v16h-16Z" fill="currentColor" opacity=".5"/>
+      {visible && <line x1={aligned ? 150 : 225} y1={aligned ? 75 : 32} x2="150" y2="75" stroke="currentColor" strokeDasharray="4 4"/>}
+      <g transform={aligned ? "translate(150 75)" : "translate(225 32)"} stroke="currentColor" strokeWidth="2" fill="none"><path d="M-13 -13L13 13M-13 13L13 -13"/><circle cx="-13" cy="-13" r="6"/><circle cx="13" cy="-13" r="6"/><circle cx="-13" cy="13" r="6"/><circle cx="13" cy="13" r="6"/><circle r="5" fill="currentColor"/></g>
+      <text x="150" y="136" textAnchor="middle" fontSize="10" fill="currentColor">Stationary landing pad · top view</text>
+    </svg>
+    <div className="eng-controls">
+      <button disabled={!visible || aligned || expired} onClick={() => setAligned(true)}>Complete alignment dwell</button>
+      <button disabled={!visible || expired} onClick={() => { setVisible(false); setAligned(false); }}>Lose tag observation</button>
+      <button disabled={visible || expired} onClick={() => setVisible(true)}>Reacquire tag</button>
+      <button disabled={visible || expired} onClick={() => setExpired(true)}>Exceed recovery budget</button>
+      <button onClick={() => { setVisible(true); setAligned(false); setExpired(false); }}>Reset</button>
+    </div>
+    <div className="eng-output" aria-live="polite"><strong>{state} · {state === "DESCEND" ? "Descent permitted" : "Descent blocked"}</strong><p>{expired ? "Recovery budget exceeded; abort remains latched." : !visible ? "No valid observation; pause guidance and attempt recovery." : aligned ? "Valid observation and sustained alignment allow guided descent." : "Valid observation; establish alignment before descending."}</p></div>
+  </DemoFrame>;
+}
+
 export function ProjectDemo({ slug }: { slug: ProjectSlug }) {
   switch (slug) {
     case "ithaca": return <IthacaDemo/>;
     case "sequence-studio": return <SequenceDemo/>;
     case "marketiq": return <MarketDemo/>;
+    case "aerodock": return <AeroDockDemo/>;
     case "autohil": return <AutoHILDemo/>;
     case "pulse": return <PulseDemo/>;
     case "synapse": return <SynapseDemo/>;
