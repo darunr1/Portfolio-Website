@@ -1,4 +1,6 @@
 import Link from "next/link";
+import Image from "next/image";
+import { autohilImage } from "@/data/autohil-image";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
@@ -31,6 +33,12 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
         <ul className="detail-tech">{project.technologies.map((technology) => <li key={technology}>{technology}</li>)}</ul>
         <a className="action-link" href={project.repositoryUrl} target="_blank" rel="noreferrer">View GitHub repository <ArrowUpRight size={16} /><span className="sr-only"> (opens in a new tab)</span></a>
       </header>
+      {project.slug === "autohil" && (
+        <figure className="detail-bench-figure">
+          <Image src={autohilImage} alt="STM32 development board, wired breadboard, LEDs, switches, and laptop in an embedded test-bench setup" width={480} height={320} unoptimized priority />
+          <figcaption>AutoHIL bench visualization · physical validation is still pending.</figcaption>
+        </figure>
+      )}
       <section><h2>The problem</h2><p>{detail.problem}</p></section>
       <section><h2>My contribution</h2><ul>{detail.contributions.map((item) => <li key={item}>{item}</li>)}</ul></section>
       <section><h2>How it works</h2><ol>{detail.design.map((item) => <li key={item}>{item}</li>)}</ol></section>
