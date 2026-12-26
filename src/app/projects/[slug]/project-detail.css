@@ -16,3 +16,7 @@
 .detail-results a { display: block; margin-top: 1rem; color: var(--accent); text-decoration: underline; text-underline-offset: 4px; }
 .project-detail footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; margin-top: 2rem; color: var(--accent); }
 .project-detail footer a { min-height: 44px; }
+
+.detail-bench-figure { margin: 0 0 2rem; }
+.detail-bench-figure img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border: 1px solid var(--line); }
+.detail-bench-figure figcaption { padding-top: .65rem; color: var(--muted); font-size: .78rem; line-height: 1.5; }
