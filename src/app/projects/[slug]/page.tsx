@@ -35,9 +35,8 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
       {project.slug === "autohil" && (
         <figure className="detail-bench-figure">
           <a href="/images/autohil-bench.webp" target="_blank" rel="noreferrer" aria-label="View AutoHIL bench visualization at full resolution (opens in a new tab)">
-            <Image src="/images/autohil-bench.webp" alt="STM32 development board, wired breadboard, LEDs, switches, and laptop in an embedded test-bench setup" width={1536} height={1024} unoptimized priority />
+            <Image src="/images/autohil-bench.webp" alt="AutoHIL bench concept illustration showing an STM32 development board, wired breadboard, LEDs, switches, and laptop" width={1536} height={1024} unoptimized priority />
           </a>
-          <figcaption>AI-generated bench visualization · physical validation is still pending. Click the image to view full resolution.</figcaption>
         </figure>
       )}
       <section><h2>The problem</h2><p>{detail.problem}</p></section>
