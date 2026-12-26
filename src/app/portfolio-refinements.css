@@ -1,0 +1,126 @@
+/* Homepage typography and spacing */
+.minimal-portfolio.site-shell {
+  padding-inline-start: 0;
+}
+.minimal-portfolio .reading-column {
+  width: min(1080px, calc(100% - 64px));
+  padding-bottom: 0;
+}
+.portfolio-header {
+  min-height: 64px;
+  padding: 0 max(32px, calc((100vw - 1080px) / 2));
+}
+.portfolio-mark {
+  font-size: 2rem;
+}
+.minimal-portfolio .landing {
+  display: block;
+  min-height: 0;
+  padding: clamp(3rem, 6vw, 5.5rem) 0 2.5rem;
+}
+.hero-editorial {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-bottom: 1px solid var(--line-strong);
+  padding: 0 0 clamp(1.5rem, 3vw, 2.5rem);
+}
+.hero-identity {
+  position: relative;
+  padding: .5rem 0 clamp(1.5rem, 3vw, 2.5rem);
+}
+.hero-identity::after {
+  content: "";
+  display: block;
+  width: min(180px, 35%);
+  height: 4px;
+  margin-top: 1.25rem;
+  background: linear-gradient(90deg, var(--accent) 0 65%, var(--line-strong) 65% 100%);
+}
+.hero-identity .landing-byline {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  font-size: .8rem;
+  color: var(--accent);
+  letter-spacing: .05em;
+  text-transform: uppercase;
+}
+.hero-identity .availability-dot {
+  margin: 0;
+  flex: none;
+}
+.hero-identity h1 {
+  margin: 1rem 0 0;
+  font-family: inherit;
+  font-size: clamp(3rem, 8.1vw, 6.5rem);
+  line-height: 1.04;
+  letter-spacing: -.075em;
+  font-weight: 650;
+}
+.hero-identity h1 em {
+  display: inline;
+  font-family: Georgia, ui-serif, serif;
+  font-weight: 400;
+  color: var(--accent);
+  letter-spacing: -.075em;
+}
+.hero-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 1.5rem 2rem;
+  flex-wrap: wrap;
+}
+.hero-bottom .landing-lead {
+  font-size: clamp(1.15rem, 2vw, 1.55rem);
+  font-weight: 500;
+  max-width: none;
+}
+.hero-bottom .landing-bio {
+  font-size: 1rem;
+  line-height: 1.6;
+  max-width: 57ch;
+  margin: .5rem 0 0;
+}
+.hero-bottom .landing-links {
+  gap: .6rem;
+}
+.hero-bottom .landing-links a {
+  padding: .55rem .9rem;
+  font-size: .9rem;
+}
+.minimal-portfolio .field-section:not(.landing) {
+  padding-block: clamp(2.75rem, 5vw, 4.5rem);
+  scroll-margin-top: 4rem;
+}
+.minimal-portfolio .section-heading {
+  margin-bottom: 1.75rem;
+}
+.minimal-portfolio .section-heading h2 {
+  font-size: clamp(1.85rem, 3.5vw, 2.8rem);
+}
+.minimal-portfolio .portfolio-project-card {
+  padding: 1rem 1.2rem;
+}
+.minimal-portfolio .portfolio-project-card__top {
+  margin-bottom: .5rem;
+}
+.minimal-portfolio .portfolio-project-card h3 {
+  font-size: clamp(1.35rem, 1.8vw, 1.65rem);
+}
+.minimal-portfolio .portfolio-project-card__tech {
+  padding-top: .65rem;
+}
+.minimal-portfolio .portfolio-project-card__top > svg {
+  color: var(--accent);
+}
+@media (max-width: 760px) {
+  .minimal-portfolio .reading-column { width: calc(100% - 36px); padding-bottom: 4rem; }
+  .portfolio-header { padding: 0 18px; min-height: 56px; }
+  .minimal-portfolio .landing { padding: 2.5rem 0 1.5rem; }
+  .hero-identity h1 { font-size: clamp(2.8rem, 10vw, 4.5rem); }
+  .hero-bottom { align-items: start; }
+  .minimal-portfolio .portfolio-project-grid { grid-template-columns: minmax(0, 1fr); gap: .75rem; }
+  .minimal-portfolio .section-heading { margin-bottom: 1.25rem; }
+}
