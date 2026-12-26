@@ -1,6 +1,5 @@
 import Link from "next/link";
 import Image from "next/image";
-import { autohilImage } from "@/data/autohil-image";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
@@ -35,8 +34,10 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
       </header>
       {project.slug === "autohil" && (
         <figure className="detail-bench-figure">
-          <Image src={autohilImage} alt="STM32 development board, wired breadboard, LEDs, switches, and laptop in an embedded test-bench setup" width={480} height={320} unoptimized priority />
-          <figcaption>AutoHIL bench visualization · physical validation is still pending.</figcaption>
+          <a href="/images/autohil-bench.webp" target="_blank" rel="noreferrer" aria-label="View AutoHIL bench visualization at full resolution (opens in a new tab)">
+            <Image src="/images/autohil-bench.webp" alt="STM32 development board, wired breadboard, LEDs, switches, and laptop in an embedded test-bench setup" width={1536} height={1024} unoptimized priority />
+          </a>
+          <figcaption>AI-generated bench visualization · physical validation is still pending. Click the image to view full resolution.</figcaption>
         </figure>
       )}
       <section><h2>The problem</h2><p>{detail.problem}</p></section>

@@ -34,6 +34,3 @@
   .hackuta-award a { margin-left: 0; }
 }
 
-/* AutoHIL's bench visual is an editorial image, not proof of physical testing. */
-.portfolio-project-card__image { margin: -.2rem 0 1.1rem; overflow: hidden; aspect-ratio: 3 / 2; border: 1px solid var(--line); background: var(--surface-raised); }
-.portfolio-project-card__image img { display: block; width: 100%; height: 100%; object-fit: cover; }
