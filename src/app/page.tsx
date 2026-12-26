@@ -1,4 +1,3 @@
-import { EngineeringLab } from "@/components/engineering-lab";
 import { SiteShell } from "@/components/site-shell";
 import { CapabilitiesSection } from "@/components/sections/capabilities-section";
 import { ContactSection } from "@/components/sections/contact-section";
@@ -32,7 +31,6 @@ export default function Home() {
       <HeroSection />
       <ExperienceSection />
       <ProjectsSection />
-      <EngineeringLab />
       <CapabilitiesSection />
       <FoundationSection />
       <ContactSection />
