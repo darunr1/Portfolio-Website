@@ -5,6 +5,8 @@ import "../engineering-lab.css";
 import "./projects.css";
 
 import Link from "next/link";
+import Image from "next/image";
+import { autohilImage } from "@/data/autohil-image";
 
 import { ArrowUpRight, Code2, Cpu, Trophy } from "lucide-react";
 
@@ -41,6 +43,11 @@ export function ProjectsSection() {
                 <span>{project.category === "Software" ? <Code2 size={17} aria-hidden="true" /> : <Cpu size={17} aria-hidden="true" />}{project.category} · {project.field}</span>
                 <span aria-hidden="true">{String(featuredProjects.findIndex(item => item.slug === project.slug) + 1).padStart(2, "0")}</span>
               </div>
+              {project.slug === "autohil" && (
+                <div className="portfolio-project-card__image">
+                  <Image src={autohilImage} alt="STM32 board connected to a breadboard with indicator LEDs and a laptop" width={480} height={320} unoptimized />
+                </div>
+              )}
               <h3 id={`project-${project.slug}`}>{project.title}</h3>
               <p className="portfolio-project-card__subtitle">{project.subtitle}</p>
               <p className="portfolio-project-card__summary">{project.summary}</p>
