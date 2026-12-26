@@ -8,21 +8,9 @@ importers:
 
   .:
     dependencies:
-      '@fontsource-variable/archivo':
-        specifier: ^6.0.0
-        version: 6.0.0
-      '@fontsource/ibm-plex-mono':
-        specifier: ^6.0.0
-        version: 6.0.0
-      '@fontsource/ibm-plex-sans':
-        specifier: ^6.0.0
-        version: 6.0.0
       geist:
         specifier: 1.5.1
         version: 1.5.1(next@16.1.1(@babel/core@7.29.0(supports-color@7.2.0))(react-dom@19.2.3(react@19.2.3))(react@19.2.3))
-      gsap:
-        specifier: ^3.15.1
-        version: 3.15.1
       lucide-react:
         specifier: ^0.562.0
         version: 0.562.0(react@19.2.3)
@@ -189,15 +177,6 @@ packages:
   '@eslint/plugin-kit@0.4.1':
     resolution: {integrity: sha512-43/qtrDUokr7LJqoF2c3+RInu/t4zfrpYdoSDfYyhg52rwLV6TnOvdG4fXm7IkSB3wErkcmJS9iEhjVtOSEjjA==}
     engines: {node: ^18.18.0 || ^20.9.0 || >=21.1.0}
-
-  '@fontsource-variable/archivo@6.0.0':
-    resolution: {integrity: sha512-dWLt400bTsv722kvSHbtY82TljY6zreUEJijKQtJfbrR3hv9jO/xknO0wrYQegcWAe0Ymf3HGjjJ6cuAb01QyA==}
-
-  '@fontsource/ibm-plex-mono@6.0.0':
-    resolution: {integrity: sha512-tx9ksbWJzCJLroqro+mscU1O82pkhY1EnMmzToY6GPJ+wmVPYiQfgykYzzk/XX59PP0PexpbpDZANHbidMAsQw==}
-
-  '@fontsource/ibm-plex-sans@6.0.0':
-    resolution: {integrity: sha512-L8r1xxGj/CtzvHP8wpyJlubDdzG34PE1cK9gjxedSpHmm1GEqUduYEDMSNCjClqUNqIq3sZil40djT9ZItIB3w==}
 
   '@humanfs/core@0.19.2':
     resolution: {integrity: sha512-UhXNm+CFMWcbChXywFwkmhqjs3PRCmcSa/hfBgLIb7oQ5HNb1wS0icWsGtSAUNgefHeI+eBrA8I1fxmbHsGdvA==}
@@ -1270,9 +1249,6 @@ packages:
   graceful-fs@4.2.11:
     resolution: {integrity: sha512-RbJ5/jmFcNNCcDV5o9eTnBLJ/HszWV0P73bc+Ff4nS/rJj+YaS6IGyiOL0VoBYX+l1Wrl3k63h/KrH+nhJ0XvQ==}
 
-  gsap@3.15.1:
-    resolution: {integrity: sha512-63yjWRFWj3QRP1UOuD8kcidCcy3nxb1mMRpwHr/xJRvPfm9GtWOXFAYUiL0ro1fgPq2nY53LR+98pAgy9BumBg==}
-
   has-bigints@1.1.0:
     resolution: {integrity: sha512-R3pbpkcIqv2Pm3dUwgjclDRVmWpTJW2DcMzcIhEXEx1oh/CEMObMm3KLmRJOdvhM7o4uQBnwr8pzRK2sJWIqfg==}
     engines: {node: '>= 0.4'}
@@ -2224,12 +2200,6 @@ snapshots:
     dependencies:
       '@eslint/core': 0.17.0
       levn: 0.4.1
-
-  '@fontsource-variable/archivo@6.0.0': {}
-
-  '@fontsource/ibm-plex-mono@6.0.0': {}
-
-  '@fontsource/ibm-plex-sans@6.0.0': {}
 
   '@humanfs/core@0.19.2':
     dependencies:
@@ -3347,8 +3317,6 @@ snapshots:
   gopd@1.2.0: {}
 
   graceful-fs@4.2.11: {}
-
-  gsap@3.15.1: {}
 
   has-bigints@1.1.0: {}
 

@@ -989,19 +989,3 @@ input::placeholder {
     color: black;
   }
 }
-
-.logo strong {
-  display: none;
-}
-@media (prefers-reduced-motion: no-preference) {
-  @view-transition {
-    navigation: auto;
-  }
-  .airspace,
-  .project-detail:has(.detail-hero a[href$="/AeroDock"]) .detail-hero {
-    view-transition-name: flight-view;
-  }
-  ::view-transition-group(flight-view) {
-    animation-duration: 0.34s;
-  }
-}

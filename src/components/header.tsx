@@ -68,7 +68,6 @@ export function Header() {
               d="M11 6H21Q36 6 31 21Q27 34 14 34H3ZM16 12L11 28H15Q22 28 25 20Q27 12 20 12ZM29 6H43Q54 6 50 17Q48 22 42 23L48 34H40L34 21L35 18H40Q43 18 44 15Q45 12 41 12H33Z"
             />
           </svg>
-          <strong>Darun Prasath Ramalingam</strong>
         </Link>
         <nav aria-label="Main">
           {links.map(([name, id]) => (
