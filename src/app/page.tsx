@@ -1,6 +1,7 @@
-import { ArrowDown, ArrowUpRight, ArrowRight, ArrowUp, Download } from "lucide-react";
-import { Airframe } from "@/components/airframe";
-import { Replay } from "@/components/replay";
+import { ArrowUpRight, ArrowRight, ArrowUp, Download } from "lucide-react";
+import { Hero } from "@/components/pit/hero";
+import { Flight } from "@/components/pit/flight";
+import "@/components/pit/pit.css";
 import { Archive } from "@/components/archive";
 import { Plot } from "@/components/plots";
 import {
@@ -26,54 +27,33 @@ function Heading({ n, title }: { n: string; title: string }) {
 export default function Home() {
   return (
     <main id="main" className="wrap">
-      <section className="hero" id="index">
-        <div className="intro">
-          <div className="eyebrow">
-            <i /> Computer Engineering <span>/</span> UT Dallas
-          </div>
-          <h1>
-            Darun Prasath
-            <br />
-            Ramalingam<span>.</span>
-          </h1>
-          <p>I write firmware for a race car and teach simulated drones to land.</p>
-          <div className="actions">
-            <a className="primary" href="#systems">
-              View projects <ArrowDown />
-            </a>
-            <a className="secondary" href="/resume">
-              Résumé <ArrowUpRight />
-            </a>
-          </div>
-        </div>
-        <Replay>
-          <Airframe />
-        </Replay>
-      </section>
-      <section className="block" id="systems">
-        <Heading n="01" title="Selected work" />
-        {picks.map((id, i) => (
-          <article className="case" key={id}>
-            <Plot id={id} />
-            <div>
-              <span className="mono">
-                0{i + 1} / {featuredProjects.find((p) => p.slug === id)?.field}
-              </span>
-              <h3>
-                <a href={"/projects/" + id}>
-                  {projectTitle(id)} <ArrowUpRight />
+      <Hero />
+      <Flight />
+      <section className="block">
+        {picks
+          .filter((id) => id !== "aerodock")
+          .map((id, i) => (
+            <article className="case" key={id}>
+              <Plot id={id} />
+              <div>
+                <span className="mono">
+                  0{i + 1} / {featuredProjects.find((p) => p.slug === id)?.field}
+                </span>
+                <h3>
+                  <a href={"/projects/" + id}>
+                    {projectTitle(id)} <ArrowUpRight />
+                  </a>
+                </h3>
+                <strong>{studies[id].question}</strong>
+                <p>{studies[id].summary}</p>
+                <div className="finding">{studies[id].finding}</div>
+                <a className="more" href={"/projects/" + id}>
+                  Read case study <ArrowRight size={17} />
+                  <span className="sr-only"> for {projectTitle(id)}</span>
                 </a>
-              </h3>
-              <strong>{studies[id].question}</strong>
-              <p>{studies[id].summary}</p>
-              <div className="finding">{studies[id].finding}</div>
-              <a className="more" href={"/projects/" + id}>
-                Read case study <ArrowRight size={17} />
-                <span className="sr-only"> for {projectTitle(id)}</span>
-              </a>
-            </div>
-          </article>
-        ))}
+              </div>
+            </article>
+          ))}
         <Archive />
       </section>
       <section className="block" id="about">

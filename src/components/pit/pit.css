@@ -1,0 +1,909 @@
+@import "@fontsource-variable/archivo/standard.css";
+@import "@fontsource/ibm-plex-sans/latin-400.css";
+@import "@fontsource/ibm-plex-sans/latin-500.css";
+@import "@fontsource/ibm-plex-sans/latin-600.css";
+@import "@fontsource/ibm-plex-mono/latin-400.css";
+:root {
+  --background: #0b1020;
+  --foreground: #eef1f6;
+  --surface: #141b2d;
+  --line: #2b354b;
+  --line-strong: #45516a;
+  --accent: #ff6a13;
+  --on: #0b1020;
+  --muted: #a0aec6;
+  --muted-strong: #c0c9d9;
+  --accent-soft: #2c1d20;
+  --accent-border: #9a4821;
+  --cyan: #3fd0ff;
+  --fault: #ff3b4e;
+  --track: #3b455c;
+  --alarm: #ff7683;
+  --title: "Archivo Variable", sans-serif;
+  --meter: "IBM Plex Mono", monospace;
+  --mono: "IBM Plex Sans", sans-serif;
+}
+:root[data-theme="light"] {
+  --background: #f2f5fb;
+  --foreground: #0b1020;
+  --surface: #fff;
+  --accent: #bb4200;
+  --accent-soft: #ffeee1;
+  --accent-border: #da855c;
+  --line: #cbd5e4;
+  --line-strong: #8391a8;
+  --cyan: #006b98;
+  --alarm: #ae182b;
+  --track: #c2cde1;
+  --muted: #475570;
+  --muted-strong: #30405b;
+}
+body {
+  font-family: "IBM Plex Sans", sans-serif;
+  font-size: 16px;
+}
+.wrap {
+  width: min(90%, 1120px);
+}
+.top .bar {
+  height: 74px;
+  gap: 42px;
+}
+.bar nav {
+  margin-left: auto;
+  gap: 32px;
+}
+.logo {
+  gap: 14px;
+}
+.logo svg {
+  color: var(--accent);
+  width: 45px;
+}
+.top .logo strong {
+  display: inline;
+  font: 760 17px var(--title);
+  color: var(--foreground);
+  letter-spacing: -0.035em;
+}
+.logo:hover strong {
+  color: var(--accent);
+}
+.top .tools {
+  gap: 12px;
+}
+:focus-visible {
+  outline-color: var(--cyan);
+}
+.pitHero {
+  display: grid;
+  grid-template-columns: 45% 53%;
+  gap: 2%;
+  align-items: center;
+  padding: clamp(72px, 8.5vh, 96px) 0;
+  isolation: isolate;
+}
+.pitch {
+  z-index: 1;
+}
+.pitch h1 {
+  font: 850 clamp(36px, 4.05vw, 52px)/1.06 var(--title);
+  letter-spacing: -0.051em;
+  font-variation-settings: "wdth" 107;
+}
+.line {
+  display: block;
+  overflow: hidden;
+  padding: 0.055em 0;
+  margin: -0.055em 0;
+}
+.line > span {
+  display: inline-block;
+  animation: fall-in 0.68s cubic-bezier(0.18, 0.77, 0.16, 1) both;
+}
+@keyframes fall-in {
+  from {
+    opacity: 0.05;
+    transform: translateY(95%);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.pitch h1 em {
+  font-style: normal;
+  display: inline-block;
+  transform: skew(-10deg);
+  margin-inline: 0.055em;
+  color: var(--accent);
+}
+.pitch p {
+  font-size: 16px;
+  line-height: 1.55;
+  max-width: 400px;
+  color: var(--muted-strong);
+  margin-top: 23px;
+  text-wrap: pretty;
+}
+.pitActions,
+.pitActions a,
+.honor,
+.can,
+.scopeHead,
+.scopeHead > span,
+.controlRow,
+.controlRow label,
+.cut,
+.scopeHead button,
+.flightLink {
+  display: flex;
+  align-items: center;
+}
+.pitActions {
+  gap: 14px;
+  margin-top: 28px;
+}
+.pitActions a,
+.cut {
+  gap: 18px;
+  justify-content: center;
+  height: 48px;
+  padding: 0 21px;
+  border-radius: 4px;
+  font-size: 16px;
+  font-weight: 600;
+  transition:
+    transform 0.14s,
+    background-color 0.14s,
+    border-color 0.14s;
+}
+.pitActions .flag {
+  background: #ff6a13;
+  color: #0b1020;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%);
+}
+.flag:hover {
+  background: #ff8e48;
+}
+.paper,
+.cut {
+  border: 1px solid var(--line-strong);
+}
+.paper:hover,
+.cut:hover {
+  border-color: var(--accent);
+}
+.honor {
+  gap: 10px;
+  font-size: 15px;
+  color: var(--muted-strong);
+  margin-top: 28px;
+}
+.honor span {
+  font-weight: 600;
+  color: var(--foreground);
+}
+.honor svg {
+  color: var(--accent);
+  margin-right: 2px;
+}
+.honor i {
+  height: 15px;
+  width: 1px;
+  background: var(--line-strong);
+  margin: 0 2px;
+}
+button:active,
+.pitActions a:active,
+.results a:active {
+  transform: translateY(2px);
+  transition: none;
+}
+.rig {
+  --signal: var(--cyan);
+  min-width: 0;
+  position: relative;
+  isolation: isolate;
+}
+.rig[data-fault="true"],
+.flight[data-lost="true"] {
+  --signal: var(--fault);
+}
+.machine {
+  position: relative;
+  aspect-ratio: 2.06;
+  isolation: isolate;
+}
+.machine:before {
+  content: "";
+  position: absolute;
+  inset: -16% -4% -8% -5%;
+  z-index: -2;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 39px, var(--line) 39px 40px),
+    repeating-linear-gradient(0deg, transparent 0 39px, var(--line) 39px 40px),
+    radial-gradient(ellipse at center, #24477775, transparent 66%);
+  mask-image: radial-gradient(ellipse 65% 65%, #000 22%, transparent 95%);
+}
+.machine:after {
+  content: "";
+  position: absolute;
+  inset: 55% 6% 7% 4%;
+  background: radial-gradient(ellipse, #000b, transparent 69%);
+  transform: rotate(-9deg);
+  z-index: -1;
+}
+.machine img,
+.probe {
+  position: absolute;
+  width: 103%;
+  height: auto;
+  bottom: 0;
+  left: -1.5%;
+  pointer-events: none;
+}
+.wind {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent 1%, black 30%, black 80%, transparent);
+  z-index: -1;
+}
+.wind i {
+  position: absolute;
+  top: 45%;
+  left: -56%;
+  width: 54%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #47aeff88);
+  transform: rotate(-6deg);
+}
+.wind i:nth-child(2) {
+  top: 55%;
+  animation-delay: -0.7s;
+  background: linear-gradient(90deg, transparent, #ff6a1377);
+  height: 4px;
+}
+.wind i:nth-child(3) {
+  top: 76%;
+  animation-delay: -0.35s;
+}
+[data-running="true"] .wind i {
+  animation-name: draft;
+  animation-duration: 1.2s;
+  animation-iteration-count: infinite;
+  animation-timing-function: linear;
+}
+@keyframes draft {
+  to {
+    transform: translate(300%, -68px) rotate(-6deg);
+  }
+}
+.readout {
+  position: absolute;
+  top: 0;
+  left: 4.8%;
+  font-size: 14px;
+  line-height: 1.15;
+  color: var(--muted-strong);
+}
+.can {
+  gap: 7px;
+  font-weight: 500;
+  color: var(--foreground);
+  font-size: 15px;
+}
+.can svg {
+  color: var(--cyan);
+}
+.speed {
+  margin: 8px 0 2px;
+  color: var(--signal);
+  font-size: 16px;
+}
+.speed .metric {
+  margin-right: 4px;
+  font-size: clamp(28px, 2.45vw, 36px);
+  line-height: 1;
+  letter-spacing: -0.07em;
+}
+.metric {
+  font: 400 14px var(--meter);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.probe,
+.channel i {
+  color: var(--signal);
+}
+[data-fault="true"] :is(.health, .speed),
+[data-lost="true"] .phaseName {
+  color: var(--alarm);
+}
+[data-running="true"][data-fault="false"] .ping {
+  transform-origin: 571px 478px;
+  animation: signal 1.6s infinite;
+}
+@keyframes signal {
+  from {
+    transform: scale(0.8);
+    opacity: 1;
+  }
+  to {
+    transform: scale(2.25);
+    opacity: 0;
+  }
+}
+.scope {
+  position: relative;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: 4px;
+  box-shadow: 0 19px 50px -20px #02061455;
+}
+.scope:before {
+  content: "";
+  position: absolute;
+  left: -1px;
+  top: -1px;
+  width: 46px;
+  height: 3px;
+  background: var(--signal);
+}
+.scopeHead {
+  font-size: 14px;
+  gap: clamp(14px, 2vw, 32px);
+  padding: 0 12px 0 19px;
+  min-height: 45px;
+}
+.scopeHead span {
+  gap: 8px;
+}
+.scopeHead .metric {
+  display: inline-block;
+  min-width: 7ch;
+}
+.scopeHead i {
+  width: 16px;
+  height: 3px;
+  background: currentColor;
+}
+.watt i {
+  color: var(--accent);
+}
+.watt .metric {
+  color: var(--muted-strong);
+  margin-left: 3px;
+}
+.scopeHead button {
+  width: 44px;
+  height: 44px;
+  margin-left: auto;
+  justify-content: center;
+  color: var(--muted-strong);
+}
+.scopeHead button:hover {
+  color: var(--accent);
+}
+.graph {
+  margin: 0 19px;
+  position: relative;
+  height: 94px;
+  background-image:
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 5% 25%;
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  overflow: hidden;
+}
+.graph svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  color: var(--signal);
+  animation: traceIn 1.1s cubic-bezier(0.2, 0.6, 0.22, 1);
+}
+.powerTrace {
+  stroke: var(--accent);
+  stroke-width: 1.8;
+}
+@keyframes traceIn {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+.controlRow {
+  gap: 18px;
+  padding: 13px 18px;
+  justify-content: space-between;
+}
+.controlRow label {
+  gap: 10px;
+  font-weight: 500;
+  font-size: 15px;
+}
+.controlRow .metric {
+  width: 4ch;
+  text-align: right;
+}
+.controlRow input {
+  flex: 1;
+  min-width: 30px;
+  height: 44px;
+  appearance: none;
+  background-size: 100% 5px;
+  background-repeat: no-repeat;
+  background-position: center;
+  cursor: ew-resize;
+}
+.controlRow input::-webkit-slider-thumb {
+  appearance: none;
+  width: 14px;
+  height: 21px;
+  border: 2px solid var(--surface);
+  border-radius: 3px;
+  background: var(--foreground);
+}
+.controlRow input::-moz-range-thumb {
+  width: 12px;
+  height: 19px;
+  border: 2px solid var(--surface);
+  border-radius: 3px;
+  background: var(--foreground);
+}
+.cut {
+  gap: 9px;
+  height: 42px;
+  width: 138px;
+  padding: 0;
+  font-size: 15px;
+  background: var(--background);
+}
+.cut[aria-pressed="true"] {
+  border-color: var(--fault);
+  color: var(--alarm);
+}
+@media (max-width: 1080px) {
+  .pitch h1 {
+    font-size: 4.1vw;
+  }
+  .pitch p {
+    font-size: 16px;
+    max-width: 95%;
+  }
+  .honor {
+    gap: 6px;
+    font-size: 14px;
+  }
+  .controlRow {
+    gap: 10px;
+  }
+  .top .bar {
+    gap: 22px;
+  }
+  .bar nav {
+    gap: 18px;
+  }
+  .readout {
+    left: 2.5%;
+  }
+  .machine {
+    aspect-ratio: 1.94;
+  }
+  .scopeHead {
+    gap: 16px;
+  }
+}
+@media (max-width: 885px) {
+  .top .bar nav,
+  .top .tools .shortcut {
+    display: none;
+  }
+  .top .tools .mobile {
+    display: flex;
+  }
+  .top .bar {
+    height: 68px;
+    gap: 4px;
+  }
+  .top .tools {
+    gap: 0;
+  }
+  .pitHero {
+    grid-template-columns: 1fr;
+    gap: 36px;
+    padding: 48px 0;
+  }
+  .wrap {
+    max-width: 620px;
+  }
+  .pitch h1 {
+    font-size: clamp(32px, 8.94vw, 54px);
+  }
+  .pitch p {
+    max-width: 445px;
+    margin-top: 18px;
+  }
+  .honor {
+    margin-top: 21px;
+    gap: 9px;
+  }
+  .pitActions {
+    margin-top: 22px;
+  }
+  .machine {
+    aspect-ratio: 1.96;
+  }
+  .readout {
+    left: 4%;
+  }
+}
+@media (max-width: 520px) {
+  .logo {
+    gap: 8px;
+  }
+  .logo strong {
+    font-size: 15px;
+  }
+  .logo svg {
+    width: 34px;
+  }
+  .wrap {
+    width: 90%;
+  }
+  .machine {
+    aspect-ratio: 1.78;
+  }
+  .graph {
+    margin: 0 12px;
+    height: 78px;
+  }
+  .scopeHead {
+    padding: 0 4px 0 12px;
+    gap: 13px;
+  }
+  .scopeHead > span {
+    gap: 6px;
+  }
+  .scopeHead i {
+    width: 10px;
+  }
+  .scopeHead .metric {
+    margin: 0;
+    font-size: 14px;
+  }
+  .controlRow {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    padding: 8px 12px 12px;
+    gap: 0 12px;
+  }
+  .controlRow input {
+    grid-row: 2;
+    grid-column: 1;
+    width: 100%;
+  }
+  .controlRow label {
+    justify-content: space-between;
+  }
+  .cut {
+    grid-row: 1/3;
+    grid-column: 2;
+    width: 120px;
+    font-size: 14px;
+  }
+  .honor {
+    gap: 6px;
+  }
+  .honor svg {
+    width: 18px;
+  }
+  .readout {
+    left: 2%;
+    top: -6%;
+  }
+  .speed .metric {
+    font-size: 24px;
+  }
+  .can {
+    font-size: 14px;
+  }
+  .speed {
+    margin: 6px 0 1px;
+  }
+  .pitActions a {
+    font-size: 15px;
+    padding: 0 16px;
+    gap: 12px;
+  }
+  .probe path {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .line > span {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+.flight {
+  --signal: var(--cyan);
+  scroll-margin-top: -30px;
+}
+.flightBoard {
+  padding: 72px 0;
+  position: relative;
+  border-top: 1px solid var(--line);
+}
+.flightBoard:before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: -1px;
+  height: 6px;
+  width: 64px;
+  transform: skew(-32deg);
+  background: repeating-linear-gradient(90deg, var(--accent) 0 10px, transparent 10px 14px);
+}
+.flightHeader,
+.flightHUD {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.flightHeader h2 {
+  font: 820 36px/1.1 var(--title);
+  letter-spacing: -0.05em;
+  font-variation-settings: "wdth" 117;
+}
+.flightHeader > span,
+.phaseName {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted-strong);
+  font-size: 15px;
+}
+.flightHeader svg {
+  color: var(--accent);
+}
+.flightHeader {
+  margin-bottom: 28px;
+}
+.flightGrid {
+  display: grid;
+  grid-template-columns: 53% 43%;
+  gap: 4%;
+  align-items: center;
+}
+.viewport {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: radial-gradient(ellipse at center, #3fd0ff14, transparent 73%), var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+.flightHUD {
+  margin: 0 20px;
+  min-height: 46px;
+  font-size: 15px;
+  font-weight: 500;
+  position: relative;
+  z-index: 2;
+}
+.flightHUD .metric {
+  font-size: 15px;
+  color: var(--cyan);
+}
+.phaseName {
+  color: var(--foreground);
+}
+.phaseName i {
+  width: 7px;
+  height: 7px;
+  background: var(--signal);
+  border-radius: 50%;
+}
+.airspace {
+  display: block;
+  position: relative;
+  aspect-ratio: 640/404;
+  color: var(--signal);
+  isolation: isolate;
+  overflow: hidden;
+}
+.airspace:hover,
+.airspace:focus-visible {
+  color: var(--signal);
+  outline-offset: -3px;
+}
+.airLaunch {
+  position: absolute;
+  right: 17px;
+  top: 5px;
+  transition: transform 0.19s;
+  color: var(--muted);
+}
+.airspace:hover .airLaunch {
+  color: var(--accent);
+  transform: translate(3px, -3px);
+}
+.floorGrid {
+  position: absolute;
+  bottom: -34%;
+  left: -20%;
+  width: 140%;
+  height: 116%;
+  background-image:
+    linear-gradient(var(--line-strong) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line-strong) 1px, transparent 1px);
+  background-size: 32px 32px;
+  mask-image: radial-gradient(ellipse, black 0%, transparent 69%);
+  transform: perspective(280px) rotateX(63deg);
+  opacity: 0.83;
+}
+.projector,
+.aircraft svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.aircraft {
+  position: absolute;
+  top: 0;
+  left: 18.75%;
+  width: 62.5%;
+  aspect-ratio: 1240/540;
+  will-change: transform;
+  pointer-events: none;
+}
+.aircraft img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.cone {
+  transition: opacity 0.18s;
+}
+[data-spinning="true"] .prop {
+  animation: rotor 0.55s linear infinite;
+  opacity: 0.79;
+}
+@keyframes rotor {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.brief h3 {
+  font: 720 clamp(23px, 2.14vw, 30px)/1.14 var(--title);
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+.brief p {
+  margin-top: 12px;
+  color: var(--muted-strong);
+  font-size: 16px;
+  line-height: 1.5;
+}
+.chapters {
+  display: flex;
+  gap: 5px;
+  margin: 19px 0;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.chapters button {
+  flex: 1;
+  white-space: nowrap;
+  min-height: 44px;
+  border-top: 3px solid var(--line-strong);
+  color: var(--muted-strong);
+  font-size: 14px;
+  font-weight: 500;
+}
+.chapters [aria-pressed="true"] {
+  border-color: var(--signal);
+  background: linear-gradient(to bottom, color-mix(in srgb, var(--signal) 14%, transparent), transparent);
+  color: var(--foreground);
+}
+.chapters button:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+.explanation {
+  min-height: 138px;
+}
+.explanation strong {
+  font-size: 18px;
+  font-weight: 600;
+}
+.explanation p {
+  margin-top: 4px;
+}
+.flightLink {
+  gap: 12px;
+  color: var(--accent);
+  font-weight: 600;
+  min-height: 44px;
+  width: fit-content;
+}
+.flightLink:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+@media (max-width: 885px) {
+  .flightBoard {
+    padding: 48px 0;
+  }
+  .flightGrid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .flightHeader {
+    margin-bottom: 22px;
+  }
+  .flightHeader h2 {
+    font-size: 30px;
+  }
+  .flightHeader > span {
+    font-size: 14px;
+  }
+  .flightHUD {
+    font-size: 14px;
+    margin: 0 12px;
+    min-height: 40px;
+  }
+  .flightHUD .metric,
+  .phaseName {
+    font-size: 14px;
+  }
+  .chapters {
+    gap: 3px;
+    margin: 16px 0;
+  }
+  .explanation {
+    min-height: 0;
+    margin-bottom: 14px;
+  }
+  .airLaunch {
+    right: 10px;
+  }
+}
+@media (max-width: 400px) {
+  .flightHeader {
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .flightHeader h2 {
+    font-size: 26px;
+  }
+  .chapters button {
+    letter-spacing: -0.03em;
+  }
+  .honor {
+    font-size: 14px;
+  }
+  .top .bar .logo strong {
+    max-width: 154px;
+    line-height: 1.1;
+  }
+  .honor span {
+    white-space: nowrap;
+  }
+}
+@media (max-width: 465px) {
+  .top .bar .logo strong {
+    max-width: 160px;
+    font-size: 15px;
+    line-height: 1.1;
+  }
+}
