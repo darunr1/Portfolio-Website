@@ -263,7 +263,7 @@ export const education = {
     standing: "Sophomore",
     activities: ["Dallas Formula Racing", "NOVA Lab", "AIAA UT Dallas", "Comet Robotics", "IEEE", "ACM"],
     foundation: [
-      "Signals & Systems",
+      "Differential Equations",
       "Electrical Network Analysis",
       "Digital Systems",
       "Data Structures & Algorithms",
