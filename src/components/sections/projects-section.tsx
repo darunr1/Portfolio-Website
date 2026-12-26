@@ -38,17 +38,14 @@ export function ProjectsSection() {
           <li key={project.slug}>
             <Link href={`/projects/${project.slug}`} className="portfolio-project-card" aria-labelledby={`project-${project.slug}`}>
               <div className="portfolio-project-card__top">
-                <span>{project.category === "Software" ? <Code2 size={17} aria-hidden="true" /> : <Cpu size={17} aria-hidden="true" />}{project.category} · {project.field}</span>
-                <span aria-hidden="true">{String(featuredProjects.findIndex(item => item.slug === project.slug) + 1).padStart(2, "0")}</span>
+                <span>{project.category === "Software" ? <Code2 size={16} aria-hidden="true" /> : <Cpu size={16} aria-hidden="true" />}{project.category} · {project.field}</span>
+                <ArrowUpRight size={17} aria-hidden="true" />
               </div>
               <h3 id={`project-${project.slug}`}>{project.title}</h3>
               <p className="portfolio-project-card__subtitle">{project.subtitle}</p>
-              <p className="portfolio-project-card__summary">{project.summary}</p>
               <ul className="portfolio-project-card__tech" aria-label={`${project.title} technologies`}>
-                {project.technologies.slice(0, 5).map((technology) => <li key={technology}>{technology}</li>)}
+                {project.technologies.slice(0, 3).map((technology) => <li key={technology}>{technology}</li>)}
               </ul>
-              <p className="portfolio-project-card__status">{project.status}</p>
-              <span className="portfolio-project-card__link">Explore project <ArrowUpRight size={16} aria-hidden="true" /></span>
             </Link>
           </li>
         ))}
