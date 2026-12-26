@@ -1,32 +1,38 @@
 import type { Metadata } from "next";
-import { GeistSans } from "geist/font/sans";
+
 import "./globals.css";
-import { Header } from "@/components/header";
-import { profile } from "@/data/portfolio";
-const description =
-  "UT Dallas computer engineering sophomore building race car firmware, robotic landing systems and automated tests for embedded controllers.";
-const title = profile.name + " | Computer Engineering";
+import "./circuit-theme.css";
+
+const description = "Darun Prasath Ramalingam’s engineering portfolio at UT Dallas, spanning vehicle firmware, autonomous driving, rocket avionics, FPGA verification, and software development.";
+
 export const metadata: Metadata = {
-  metadataBase: new URL("https://darunramalingam.vercel.app"),
-  title,
+  title: "Darun Prasath Ramalingam | Computer Engineering Portfolio",
   description,
-  openGraph: { title, description, type: "website" },
-  twitter: { card: "summary_large_image" },
+  openGraph: {
+    title: "Darun Prasath Ramalingam — Computer Engineering Portfolio",
+    description,
+    type: "website",
+  },
 };
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
   return (
-    <html lang="en" className={GeistSans.variable} suppressHydrationWarning>
+    <html lang="en" suppressHydrationWarning>
       <body>
         <script
           dangerouslySetInnerHTML={{
-            __html:
-              'try{if(localStorage.getItem("theme")==="light")document.documentElement.dataset.theme="light"}catch{}',
+            __html: `
+try {
+  var storedTheme = localStorage.getItem("theme");
+  document.documentElement.dataset.theme = storedTheme === "dark" ? "dark" : "light";
+} catch (_) {}
+            `,
           }}
         />
-        <a className="skip" href="#main">
-          Skip to content
-        </a>
-        <Header />
         {children}
       </body>
     </html>
